@@ -1,0 +1,113 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+left to right direction
+
+package "entities" {
+  class Contact {
+    - id : Long
+    - nom : String
+    - prenom : String
+    - email : String
+    - telephone : String
+    - adresse : String
+    - notes : String
+    - categorie : Categorie
+    + getNomComplet() : String
+  }
+
+  class Categorie {
+    - id : Long
+    - libelle : String
+  }
+
+  class Message {
+    - id : Long
+    - contenu : String
+    - dateEnvoi : LocalDateTime
+    - entrant : boolean
+    - contact : Contact
+  }
+
+  Contact "0..*" --> "0..1" Categorie : appartient à >
+  Contact "1" <-- "0..*" Message : concerne >
+}
+
+package "dao" {
+  interface ContactDao {
+    + save(contact : Contact) : Contact
+    + update(contact : Contact) : Contact
+    + deleteById(id : Long) : boolean
+    + findById(id : Long) : Optional<Contact>
+    + findAll() : List<Contact>
+    + search(motCle : String, categorieId : Long) : List<Contact>
+    + clearCategorie(categorieId : Long) : void
+  }
+
+  interface CategorieDao {
+    + save(categorie : Categorie) : Categorie
+    + update(categorie : Categorie) : Categorie
+    + deleteById(id : Long) : boolean
+    + findById(id : Long) : Optional<Categorie>
+    + findAll() : List<Categorie>
+  }
+
+  interface MessageDao {
+    + save(message : Message) : Message
+    + findByContactId(contactId : Long) : List<Message>
+  }
+}
+
+package "service" {
+  class ContactService {
+    - contactDao : ContactDao
+    - categorieDao : CategorieDao
+    + ajouterContact(contact : Contact, categorieId : Long) : Contact
+    + modifierContact(contact : Contact) : Contact
+    + supprimerContact(id : Long) : void
+    + rechercherContacts(motCle : String, categorieId : Long) : List<Contact>
+    + listerContacts() : List<Contact>
+    + ajouterCategorie(libelle : String) : Categorie
+    + modifierCategorie(id : Long, nouveauLibelle : String) : Categorie
+    + supprimerCategorie(id : Long) : void
+    + listerCategories() : List<Categorie>
+  }
+
+  class MessageService {
+    - messageDao : MessageDao
+    - contactDao : ContactDao
+    + envoyerMessage(contactId : Long, contenu : String) : Message
+    + recevoirMessage(contactId : Long, contenu : String) : Message
+    + listerMessages(contactId : Long) : List<Message>
+  }
+
+  ContactService --> ContactDao
+  ContactService --> CategorieDao
+  MessageService --> MessageDao
+  MessageService --> ContactDao
+}
+
+package "controller" {
+  class ContactController {
+    - contactService : ContactService
+    + creerContact(...) : ResponseEntity<Contact>
+    + mettreAJourContact(id : Long, ...) : ResponseEntity<Contact>
+    + supprimerContact(id : Long) : ResponseEntity<Void>
+    + rechercher(query : String, categorieId : Long) : ResponseEntity<List<Contact>>
+    + creerCategorie(libelle : String) : ResponseEntity<Categorie>
+    + modifierCategorie(id : Long, libelle : String) : ResponseEntity<Categorie>
+    + supprimerCategorie(id : Long) : ResponseEntity<Void>
+    + getCategories() : ResponseEntity<List<Categorie>>
+  }
+
+  class MessageController {
+    - messageService : MessageService
+    + envoyer(contactId : Long, contenu : String) : ResponseEntity<Message>
+    + recevoir(contactId : Long, contenu : String) : ResponseEntity<Message>
+    + historique(contactId : Long) : ResponseEntity<List<Message>>
+  }
+
+  ContactController --> ContactService
+  MessageController --> MessageService
+}
+@enduml
