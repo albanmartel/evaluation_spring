@@ -1,0 +1,16 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Utilisateur" as U
+
+rectangle "Agenda de Contacts" {
+  usecase "Gestion des contacts" as UC_Contacts
+  usecase "Gestion des catégories" as UC_Categories
+  usecase "Gestion des messages" as UC_Messages
+}
+
+U --> UC_Contacts
+U --> UC_Categories
+U --> UC_Messages
+@enduml
