@@ -2,105 +2,106 @@
 skinparam sequenceMessageAlign center
 skinparam responseMessageBelowArrow true
 
-actor "Client HTTP" as Client
+actor "HTTP Client" as Client
 participant "ContactController" as Ctrl
 participant "ContactService" as Svc
 participant "CategorieDaoImpl\n(Hibernate)" as CatDao
 participant "ContactDaoImpl\n(Hibernate)" as CtcDao
-database "Base de données" as DB
+database "Database" as DB
 
-== 1. Créer un contact (HTTP POST + Hibernate) ==
-Client -> Ctrl : POST /api/contacts\n(body: ContactDTO, categorieId?)
+== 1. Create a contact (HTTP POST + Hibernate) ==
+Client -> Ctrl: POST /api/contacts\n(body: ContactDTO, categoryId?)
 activate Ctrl
-Ctrl -> Svc : ajouterContact(contact, categorieId)
+Ctrl -> Svc: addContact(contact, categoryId)
 activate Svc
 
-opt categorieId != null
-  Svc -> CatDao : findById(categorieId)
+opt categoryId != null
+  Svc -> CatDao: findById(categoryId)
   activate CatDao
-  CatDao -> DB : session.find(Categorie.class, categorieId)\n[SELECT ...]
-  DB --> CatDao : Categorie
-  CatDao --> Svc : Optional<Categorie>
+  CatDao -> DB: session.find(Categorie.class, categorieId)\n[SELECT ...]
+  DB --> CatDao: Categorie
+  CatDao --> Svc: Optional<Categorie>
   deactivate CatDao
-  Svc -> Svc : contact.setCategorie(categorie)
+  Svc -> Svc: contact.setCategorie(categorie)
 end
 
-Svc -> CtcDao : save(contact)
+
+Svc -> CtcDao: save(contact)
 activate CtcDao
-CtcDao -> DB : session.persist(contact)\n[INSERT INTO contact ...]
-DB --> CtcDao : contact (avec id généré)
-CtcDao --> Svc : contactEnregistre
+CtcDao -> DB: session.persist(contact)\n[INSERT INTO contact ...]
+DB --> CtcDao: contact (with generated ID)
+CtcDao --> Svc: contactEnregistre
 deactivate CtcDao
 
-Svc --> Ctrl : contactEnregistre
+Svc --> Ctrl: contactEnregistre
 deactivate Svc
-Ctrl --> Client : 201 Created\n(JSON Contact)
+Ctrl --> Client: 201 Created\n(JSON Contact)
 deactivate Ctrl
 
-== 2. Rechercher des contacts (HTTP GET + Requête HQL) ==
-Client -> Ctrl : GET /api/contacts?q=...&categorieId=...
+== 2. Search for contacts (HTTP GET + HQL query) ==
+Client -> Ctrl: GET /api/contacts?q=...&categoryId=...
 activate Ctrl
-Ctrl -> Svc : rechercherContacts(motCle, categorieId)
+Ctrl -> Svc: searchContacts(keyword, categoryId)
 activate Svc
-Svc -> CtcDao : search(motCle, categorieId)
+Svc -> CtcDao: search(keyword, categoryId)
 activate CtcDao
-CtcDao -> DB : session.createQuery("FROM Contact c ...", Contact.class)\n.getResultList() [SELECT ...]
-DB --> CtcDao : lignes résultats
-CtcDao --> Svc : List<Contact>
+CtcDao -> DB: session.createQuery("FROM Contact c ...", Contact.class)\n.getResultList() [SELECT ...]
+DB --> CtcDao: result rows
+CtcDao --> Svc: List<Contact>
 deactivate CtcDao
-Svc --> Ctrl : List<Contact>
+Svc --> Ctrl: List<Contact>
 deactivate Svc
-Ctrl --> Client : 200 OK\n(JSON List<Contact>)
+Ctrl --> Client: 200 OK\n(JSON List<Contact>)
 deactivate Ctrl
 
-== 3. Modifier un contact (HTTP PUT + Hibernate merge) ==
-Client -> Ctrl : PUT /api/contacts/{id}\n(body: ContactDTO)
+== 3. Edit a contact (HTTP PUT + Hibernate merge) ==
+Client -> Ctrl: PUT /api/contacts/{id}\n(body: ContactDTO)
 activate Ctrl
-Ctrl -> Svc : modifierContact(id, contactModifie)
+Ctrl -> Svc: editContact(id, contactToEdit)
 activate Svc
-Svc -> CtcDao : findById(id)
+Svc -> CtcDao: findById(id)
 activate CtcDao
-CtcDao -> DB : session.find(Contact.class, id)\n[SELECT ...]
-DB --> CtcDao : Contact ou null
-CtcDao --> Svc : Optional<Contact>
+CtcDao -> DB: session.find(Contact.class, id)\n[SELECT ...]
+DB --> CtcDao: Contact or null
+CtcDao --> Svc: Optional<Contact>
 deactivate CtcDao
 
-alt Contact trouvé
-  Svc -> CtcDao : update(contactModifie)
+alt Contact found
+  Svc -> CtcDao: update(contactModifie)
   activate CtcDao
-  CtcDao -> DB : session.merge(contactModifie)\n[UPDATE contact SET ... WHERE id = ?]
-  DB --> CtcDao : contactMisAJour
-  CtcDao --> Svc : contactMisAJour
-  Svc --> Ctrl : contactMisAJour
-  Ctrl --> Client : 200 OK\n(JSON contactMisAJour)
-else Contact inexistant
-  Svc --> Ctrl : ContactNotFoundException
-  Ctrl --> Client : 404 Not Found
+  CtcDao -> DB: session.merge(contactModifie)\n[UPDATE contact SET ... WHERE id = ?]
+  DB --> CtcDao: contactMisAJour
+  CtcDao --> Svc: contactMisAJour
+  Svc --> Ctrl: contactMisAJour
+  Ctrl --> Client: 200 OK\n(JSON contactUpdated)
+else Contact does not exist
+  Svc --> Ctrl: ContactNotFoundException
+  Ctrl --> Client: 404 Not Found
 end
 deactivate Svc
 deactivate Ctrl
 
-== 4. Supprimer un contact (HTTP DELETE + Hibernate remove) ==
-Client -> Ctrl : DELETE /api/contacts/{id}
+== 4. Deleting a contact (HTTP DELETE + Hibernate remove) ==
+Client -> Ctrl: DELETE /api/contacts/{id}
 activate Ctrl
-Ctrl -> Svc : supprimerContact(id)
+Ctrl -> Svc: deleteContact(id)
 activate Svc
-Svc -> CtcDao : findById(id)
+Svc -> CtcDao: findById(id)
 activate CtcDao
-CtcDao -> DB : session.find(Contact.class, id)
-DB --> CtcDao : Contact
-CtcDao --> Svc : Optional<Contact>
+CtcDao -> DB: session.find(Contact.class, id)
+DB --> CtcDao: Contact
+CtcDao --> Svc: Optional<Contact>
 deactivate CtcDao
 
-Svc -> CtcDao : delete(contact)
+Svc -> CtcDao: delete(contact)
 activate CtcDao
-CtcDao -> DB : session.remove(contact)\n[DELETE FROM contact WHERE id = ?]
-DB --> CtcDao : ok
-CtcDao --> Svc : void
+CtcDao -> DB: session.remove(contact)\n[DELETE FROM contact WHERE id = ?]
+DB --> CtcDao: ok
+CtcDao --> Svc: void
 deactivate CtcDao
 
-Svc --> Ctrl : void
+Svc --> Ctrl: void
 deactivate Svc
-Ctrl --> Client : 204 No Content
+Ctrl --> Client: 204 No Content
 deactivate Ctrl
 @enduml
