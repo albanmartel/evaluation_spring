@@ -1,0 +1,106 @@
+@startuml
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+actor "Client HTTP" as Client
+participant "ContactController" as Ctrl
+participant "ContactService" as Svc
+participant "CategorieDaoImpl\n(Hibernate)" as CatDao
+participant "ContactDaoImpl\n(Hibernate)" as CtcDao
+database "Base de données" as DB
+
+== 1. Créer un contact (HTTP POST + Hibernate) ==
+Client -> Ctrl : POST /api/contacts\n(body: ContactDTO, categorieId?)
+activate Ctrl
+Ctrl -> Svc : ajouterContact(contact, categorieId)
+activate Svc
+
+opt categorieId != null
+  Svc -> CatDao : findById(categorieId)
+  activate CatDao
+  CatDao -> DB : session.find(Categorie.class, categorieId)\n[SELECT ...]
+  DB --> CatDao : Categorie
+  CatDao --> Svc : Optional<Categorie>
+  deactivate CatDao
+  Svc -> Svc : contact.setCategorie(categorie)
+end
+
+Svc -> CtcDao : save(contact)
+activate CtcDao
+CtcDao -> DB : session.persist(contact)\n[INSERT INTO contact ...]
+DB --> CtcDao : contact (avec id généré)
+CtcDao --> Svc : contactEnregistre
+deactivate CtcDao
+
+Svc --> Ctrl : contactEnregistre
+deactivate Svc
+Ctrl --> Client : 201 Created\n(JSON Contact)
+deactivate Ctrl
+
+== 2. Rechercher des contacts (HTTP GET + Requête HQL) ==
+Client -> Ctrl : GET /api/contacts?q=...&categorieId=...
+activate Ctrl
+Ctrl -> Svc : rechercherContacts(motCle, categorieId)
+activate Svc
+Svc -> CtcDao : search(motCle, categorieId)
+activate CtcDao
+CtcDao -> DB : session.createQuery("FROM Contact c ...", Contact.class)\n.getResultList() [SELECT ...]
+DB --> CtcDao : lignes résultats
+CtcDao --> Svc : List<Contact>
+deactivate CtcDao
+Svc --> Ctrl : List<Contact>
+deactivate Svc
+Ctrl --> Client : 200 OK\n(JSON List<Contact>)
+deactivate Ctrl
+
+== 3. Modifier un contact (HTTP PUT + Hibernate merge) ==
+Client -> Ctrl : PUT /api/contacts/{id}\n(body: ContactDTO)
+activate Ctrl
+Ctrl -> Svc : modifierContact(id, contactModifie)
+activate Svc
+Svc -> CtcDao : findById(id)
+activate CtcDao
+CtcDao -> DB : session.find(Contact.class, id)\n[SELECT ...]
+DB --> CtcDao : Contact ou null
+CtcDao --> Svc : Optional<Contact>
+deactivate CtcDao
+
+alt Contact trouvé
+  Svc -> CtcDao : update(contactModifie)
+  activate CtcDao
+  CtcDao -> DB : session.merge(contactModifie)\n[UPDATE contact SET ... WHERE id = ?]
+  DB --> CtcDao : contactMisAJour
+  CtcDao --> Svc : contactMisAJour
+  Svc --> Ctrl : contactMisAJour
+  Ctrl --> Client : 200 OK\n(JSON contactMisAJour)
+else Contact inexistant
+  Svc --> Ctrl : ContactNotFoundException
+  Ctrl --> Client : 404 Not Found
+end
+deactivate Svc
+deactivate Ctrl
+
+== 4. Supprimer un contact (HTTP DELETE + Hibernate remove) ==
+Client -> Ctrl : DELETE /api/contacts/{id}
+activate Ctrl
+Ctrl -> Svc : supprimerContact(id)
+activate Svc
+Svc -> CtcDao : findById(id)
+activate CtcDao
+CtcDao -> DB : session.find(Contact.class, id)
+DB --> CtcDao : Contact
+CtcDao --> Svc : Optional<Contact>
+deactivate CtcDao
+
+Svc -> CtcDao : delete(contact)
+activate CtcDao
+CtcDao -> DB : session.remove(contact)\n[DELETE FROM contact WHERE id = ?]
+DB --> CtcDao : ok
+CtcDao --> Svc : void
+deactivate CtcDao
+
+Svc --> Ctrl : void
+deactivate Svc
+Ctrl --> Client : 204 No Content
+deactivate Ctrl
+@enduml
