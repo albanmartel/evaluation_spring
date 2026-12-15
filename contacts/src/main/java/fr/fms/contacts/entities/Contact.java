@@ -1,9 +1,6 @@
 package fr.fms.contacts.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -46,6 +43,8 @@ public class Contact {
 
     /**
      * notes for writing thoughts
+     * Specific annotation to ask hibernate to have a TEXT SQL type in the column
      */
+    @Column(columnDefinition = "TEXT")
     private String notes;
 }
