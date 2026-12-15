@@ -26,3 +26,14 @@ This project is being developed using :
 1. hibernate Version: 7.4.15.final
 1. io.github.git-commit-id Version: 9.2.0
 
+
+## Project objective
+
+Managing a contacts list: Contacts
+
+This is a simple application that allows a user to add, delete, update
+or search for a contact, whether or not it is categorised (e.g. work, personal, etc.). A contact
+is defined by: surname, first name, email, telephone number, address and any other relevant information.
+
+Bonus: Afterwards, it would be interesting to implement the sending and receiving of
+messages to a contact (without managing the email server, of course)
