@@ -2,12 +2,12 @@
 left to right direction
 skinparam packageStyle rectangle
 
-actor "Utilisateur" as U
+actor "User" as U
 
-rectangle "Agenda de Contacts" {
-  usecase "Gestion des contacts" as UC_Contacts
-  usecase "Gestion des catégories" as UC_Categories
-  usecase "Gestion des messages" as UC_Messages
+rectangle "Contacts" {
+  usecase "Contact management" as UC_Contacts
+  usecase "Category management" as UC_Categories
+  usecase "Message management" as UC_Messages
 }
 
 U --> UC_Contacts
