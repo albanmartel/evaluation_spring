@@ -6,50 +6,51 @@ left to right direction
 package "entities" {
   class Contact {
     - id : Long
-    - nom : String
-    - prenom : String
+    - surname : String
+    - first_name : String
     - email : String
     - telephone : String
-    - adresse : String
+    - address : String
     - notes : String
-    - categorie : Categorie
-    + getNomComplet() : String
+    - category: Category
+    + getFullName() : String
   }
 
-  class Categorie {
+  class Category {
     - id : Long
-    - libelle : String
+    - label : String
+    - description: String
   }
 
   class Message {
     - id : Long
-    - contenu : String
-    - dateEnvoi : LocalDateTime
-    - entrant : boolean
-    - contact : Contact
+    - content : String
+    - sentDate : LocalDateTime
+    - sender : boolean
+    - contact: Contact
   }
 
-  Contact "0..*" --> "0..1" Categorie : appartient à >
-  Contact "1" <-- "0..*" Message : concerne >
+  Contact "0..*" --> "0..1" Category: belongs to >
+  Contact "1" <-- "0..*" Message: relates to >
 }
 
 package "dao" {
   interface ContactDao {
-    + save(contact : Contact) : Contact
+    + save(contact: Contact): Contact
     + update(contact : Contact) : Contact
     + deleteById(id : Long) : boolean
     + findById(id : Long) : Optional<Contact>
     + findAll() : List<Contact>
-    + search(motCle : String, categorieId : Long) : List<Contact>
-    + clearCategorie(categorieId : Long) : void
+    + search(keyWord : String, categoryId : Long) : List<Contact>
+    + clearCategory(categoryId : Long) : void
   }
 
-  interface CategorieDao {
-    + save(categorie : Categorie) : Categorie
-    + update(categorie : Categorie) : Categorie
+  interface CategoryDao {
+    + save(category : Category) : Category
+    + update(category : Category) : Category
     + deleteById(id : Long) : boolean
-    + findById(id : Long) : Optional<Categorie>
-    + findAll() : List<Categorie>
+    + findById(id : Long) : Optional<Category>
+    + findAll() : List<Category>
   }
 
   interface MessageDao {
@@ -61,52 +62,50 @@ package "dao" {
 package "service" {
   class ContactService {
     - contactDao : ContactDao
-    - categorieDao : CategorieDao
-    + ajouterContact(contact : Contact, categorieId : Long) : Contact
-    + modifierContact(contact : Contact) : Contact
-    + supprimerContact(id : Long) : void
-    + rechercherContacts(motCle : String, categorieId : Long) : List<Contact>
-    + listerContacts() : List<Contact>
-    + ajouterCategorie(libelle : String) : Categorie
-    + modifierCategorie(id : Long, nouveauLibelle : String) : Categorie
-    + supprimerCategorie(id : Long) : void
-    + listerCategories() : List<Categorie>
+    - categoryDao : CategoryDao
+    + addContact(contact : Contact, categoryId : Long) : Contact
+    + updateContact(contact : Contact) : Contact
+    + deleteContact(id : Long) : void
+    + searchContacts(keyword: String, categoryId: Long): List<Contact>
+    + listContacts(): List<Contact>
+    + addCategory(label: String): Category
+    + updateCategory(id: Long, newLabel: String): Category
+    + deleteCategory(id: Long): void
+    + listCategories(): List<Category>
   }
 
   class MessageService {
-    - messageDao : MessageDao
-    - contactDao : ContactDao
-    + envoyerMessage(contactId : Long, contenu : String) : Message
-    + recevoirMessage(contactId : Long, contenu : String) : Message
-    + listerMessages(contactId : Long) : List<Message>
+   - messageDao: MessageDao
+    - contactDao: ContactDao
+    + sendMessage(contactId: Long, content: String): Message
+    + receiveMessage(contactId: Long, content: String): Message
+    + listMessages(contactId: Long): List<Message>
   }
-
   ContactService --> ContactDao
-  ContactService --> CategorieDao
+  ContactService --> CategoryDao
   MessageService --> MessageDao
   MessageService --> ContactDao
 }
 
 package "controller" {
   class ContactController {
-    - contactService : ContactService
-    + creerContact(...) : ResponseEntity<Contact>
-    + mettreAJourContact(id : Long, ...) : ResponseEntity<Contact>
-    + supprimerContact(id : Long) : ResponseEntity<Void>
-    + rechercher(query : String, categorieId : Long) : ResponseEntity<List<Contact>>
-    + creerCategorie(libelle : String) : ResponseEntity<Categorie>
-    + modifierCategorie(id : Long, libelle : String) : ResponseEntity<Categorie>
-    + supprimerCategorie(id : Long) : ResponseEntity<Void>
-    + getCategories() : ResponseEntity<List<Categorie>>
+    - contactService: ContactService
+    + createContact(...): ResponseEntity<Contact>
+    + updateContact(id: Long, ...): ResponseEntity<Contact>
+    + deleteContact(id: Long): ResponseEntity<Void>
+    + search(query: String, categoryId: Long): ResponseEntity<List<Contact>>
+    + createCategory(label : String) : ResponseEntity<Category>
+    + updateCategory(id : Long, label : String) : ResponseEntity<Category>
+    + deleteCategory(id : Long) : ResponseEntity<Void>
+    + getCategories() : ResponseEntity<List<Category>>
   }
 
-  class MessageController {
-    - messageService : MessageService
-    + envoyer(contactId : Long, contenu : String) : ResponseEntity<Message>
-    + recevoir(contactId : Long, contenu : String) : ResponseEntity<Message>
-    + historique(contactId : Long) : ResponseEntity<List<Message>>
+  class MessageController  {
+    - messageService: MessageService
+    + send(contactId: Long, content: String): ResponseEntity<Message>
+    + receive(contactId: Long, content: String): ResponseEntity<Message>
+    + history(contactId: Long): ResponseEntity<List<Message>>
   }
-
   ContactController --> ContactService
   MessageController --> MessageService
 }
