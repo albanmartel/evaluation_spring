@@ -26,8 +26,7 @@ body {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
-    flex-wrap: nowrap;
+    justify-content: center;
     gap: 16px;
 }
 
@@ -40,8 +39,8 @@ body {
 }
 
 .logo {
-    width: 44px;
-    height: 44px;
+    width: 22px;
+    height: 22px;
     object-fit: contain;
     display: block;
 }
@@ -50,24 +49,33 @@ body {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: flex-end;
-    flex-wrap: nowrap;
-    gap: 10px;
-    margin-left: auto;
-}
+    flex-wrap: wrap;
+ hum}
 
 .nav-buttons .btn {
     display: inline-flex;
     align-items: center;
     white-space: nowrap;
+    margin: 0 5px;
+    padding: 8px 16px;
+    text-decoration: none;
+}
+
+.nav-buttons .btn:hover,
+.nav-buttons .btn:focus-visible,
+.nav-buttons .btn:active {
+    text-decoration: none;
 }
 
 /* Zone centrale : prend tout l'espace restant entre header et footer */
 .page-content {
     flex: 1 0 auto;
     width: 100%;
-    padding-top: 24px;
-    padding-bottom: 24px;
+    /* Cadre de largeur maîtrisée sur grand écran */
+    max-width: 960px;
+    /* Centre horizontalement ce cadre sur l'écran */
+    margin: 0 auto;
+    padding: 24px 16px;
     background-color: transparent;
     border: none;
     box-shadow: none;
