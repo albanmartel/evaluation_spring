@@ -2,6 +2,9 @@ package fr.fms.contacts.service;
 
 import fr.fms.contacts.dao.ContactRepository;
 import fr.fms.contacts.entities.Contact;
+
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -10,7 +13,6 @@ import org.springframework.stereotype.Service;
 import jakarta.transaction.Transactional;
 
 @Service
-@Transactional
 public class ContactService {
 
     private final ContactRepository contactRepository;
@@ -25,7 +27,7 @@ public class ContactService {
      * @return a Java List collection containing the contacts
      */
     public List<Contact> getAllContacts() {
-        return ContactRepository.findAll();
+        return contactRepository.findAll();
     }
 
     /**
@@ -75,3 +77,16 @@ public class ContactService {
         return contactRepository.findByMailIgnoreCaseContaining(mail, PageRequest.of(page, size, Sort.by("firstName").ascending().and(Sort.by("secondName").ascending())));
     }
 }
+
+    /**
+     * Retrieves a page of contacts whose address contains the given text, ignoring case.
+     *
+     * @param address the text to search for in the address
+     * @param page    the zero-based page number
+     * @param size    the number of contacts per page
+     * @return a Spring Data Page containing the matching contacts for the requested page
+     */
+    public Page<Contact> getContactsByAddress(String address, int page, int size) {
+        return contactRepository.findByAddressIgnoreCaseContaining(address, PageRequest.of(page, size, Sort.by("firstName").ascending().and(Sort.by("secondName").ascending())));
+    }
+}    
