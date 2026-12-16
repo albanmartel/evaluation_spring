@@ -116,4 +116,18 @@ public class ContactService {
             log.error("Attempted to delete non-existent contact with ID: {}", id);
         }
     }
+
+    /** Delete a contact by first and second name
+     * 
+     * @param firstName the first name of the contact to delete
+     * @param secondName the second name of the contact to delete
+     */
+    @Transactional
+    public void deleteContactByFirstAndSecondName(String firstName, String secondName) {
+        if (contactRepository.existsByFirstNameAndSecondName(firstName, secondName)) {
+            contactRepository.deleteByFirstNameAndSecondName(firstName, secondName);
+        } else {
+            log.error("Attempted to delete non-existent contact with first name: {} and second name: {}", firstName, secondName);
+        }
+    }
 }
