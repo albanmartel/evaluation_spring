@@ -68,6 +68,9 @@ public class ContactControler {
                            @RequestParam(name = "page", defaultValue = "0") int page,
                            @RequestParam(name = "size", defaultValue = "5") int size) {
         log.info("Requête GET reçue sur /contacts (page={}) (size={})", page, size);
+        if (page < 0){
+            page = 0;
+        }
         Page<Contact> contactsPage = contactService.getContactsByPage(page, size);
         model.addAttribute("contactsPage", contactsPage);
 
