@@ -1,4 +1,4 @@
-package fr.fms.contacts;
+package fr.fms.contacts.service;
 
 import org.springframework.context.ApplicationContextInitializer;
 import org.springframework.context.ConfigurableApplicationContext;
