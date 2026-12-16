@@ -61,8 +61,8 @@ package "dao" {
 
 package "service" {
   class ContactService {
-    - contactDao : ContactDao
-    - categoryDao : CategoryDao
+    - ContactRepository : ContactRepository
+    - CategoryRepository : CategoryRepository
     + addContact(contact : Contact, categoryId : Long) : Contact
     + updateContact(contact : Contact) : Contact
     + deleteContact(id : Long) : void
@@ -75,16 +75,16 @@ package "service" {
   }
 
   class MessageService {
-   - messageDao: MessageDao
-    - contactDao: ContactDao
+   - MessageRepository: MessageRepository
+    - ContactRepository: ContactRepository
     + sendMessage(contactId: Long, content: String): Message
     + receiveMessage(contactId: Long, content: String): Message
     + listMessages(contactId: Long): List<Message>
   }
-  ContactService --> ContactDao
-  ContactService --> CategoryDao
-  MessageService --> MessageDao
-  MessageService --> ContactDao
+  ContactService --> ContactRepository
+  ContactService --> CategoryRepository
+  MessageService --> MessageRepository
+  MessageService --> ContactRepository
 }
 
 package "controller" {
