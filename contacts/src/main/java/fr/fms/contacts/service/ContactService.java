@@ -76,7 +76,6 @@ public class ContactService {
     public Page<Contact> getContactsByMail(String mail, int page, int size) {
         return contactRepository.findByMailIgnoreCaseContaining(mail, PageRequest.of(page, size, Sort.by("firstName").ascending().and(Sort.by("secondName").ascending())));
     }
-}
 
     /**
      * Retrieves a page of contacts whose address contains the given text, ignoring case.
@@ -88,5 +87,17 @@ public class ContactService {
      */
     public Page<Contact> getContactsByAddress(String address, int page, int size) {
         return contactRepository.findByAddressIgnoreCaseContaining(address, PageRequest.of(page, size, Sort.by("firstName").ascending().and(Sort.by("secondName").ascending())));
+    }
+
+    /**
+     * Retrieves a page of contacts whose telephone number contains the given text.
+     * 
+     * @param telephone the text to search for in the telephone number
+     * @param page      the zero-based page number
+     * @param size      the number of contacts per page
+     * @return a Spring Data Page containing the matching contacts for the requested page   
+     */
+    public Page<Contact> getContactsByTelephone(String telephone, int page, int size) {
+        return contactRepository.findByTelephoneContaining(telephone, PageRequest.of(page, size, Sort.by("firstName").ascending().and(Sort.by("secondName").ascending())));
     }
 }    
