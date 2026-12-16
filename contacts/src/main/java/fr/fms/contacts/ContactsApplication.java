@@ -52,7 +52,7 @@ public class ContactsApplication {
             log.info("Erreur lors du chargement du fichier .env :");
             log.error("Failed to process contacts", e);
         }
-        SpringApplication.run(ContactsApplication.class, args);
+
     }
 
     @Bean
