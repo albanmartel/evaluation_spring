@@ -3,7 +3,6 @@ package fr.fms.contacts.controller;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-
 import fr.fms.contacts.entities.Contact;
 import fr.fms.contacts.service.ContactService;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,9 +23,9 @@ public class ContactControler {
                            @RequestParam(name = "size", defaultValue = "5") int size) {
         Page<Contact> contactsPage = contactService.getContactsByPage(page, size);
         model.addAttribute("contactsPage", contactsPage);
-        
+
         return "contacts";
     }
-    
+
 
 }
