@@ -10,10 +10,10 @@ import java.util.Optional;
 public interface ContactRepository extends JpaRepository<Contact, Long> {
 
     // Finds contacts whose first name contains the given the given text, ignoring case.
-    Page<Contact> findByFirstNameIgnoreCaseContaining(String firstName, Pageable pageable)
+    Page<Contact> findByFirstNameIgnoreCaseContaining(String firstName, Pageable pageable);
 
     // Finds contacts whose second name contains the given the given text, ignoring case.
-    Page<Contact> findBySecondNameIgnoreCaseContaining(String secondName, Pageable pageable )
+    Page<Contact> findBySecondNameIgnoreCaseContaining(String secondName, Pageable pageable);
     
     // find a contact by its first and second name
     Optional<Contact> findByFirstNameAndSecondName(String firstName, String secondName);
@@ -28,13 +28,13 @@ public interface ContactRepository extends JpaRepository<Contact, Long> {
     Page<Contact> findByAddressIgnoreCaseContaining(String address, Pageable page);
 
     // find all contacts order by first name and second name
-    Page<Contact> findAllByOrderByFirstNameAscSecondNameAsc(Pageable page)
+    Page<Contact> findAllByOrderByFirstNameAscSecondNameAsc(Pageable page);
 
     //find all contacts containing a part of their telephone number
     Page<Contact> findByTelephoneContaining(String telephone, Pageable page);
 
     //delete a contact by its first and second name
-    void deleteByFirstNameAndSecondName(String firstName, String secondName)
+    void deleteByFirstNameAndSecondName(String firstName, String secondName);
 
     //delete a contact by its ID
     void deleteById(Long id);
