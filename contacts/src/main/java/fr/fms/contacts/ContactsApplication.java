@@ -1,6 +1,7 @@
 package fr.fms.contacts;
 //To import environment variables
 import fr.fms.contacts.service.CreateData;
+import fr.fms.contacts.service.DbStartUpInitializer;
 import io.github.cdimascio.dotenv.Dotenv;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -59,10 +60,10 @@ public class ContactsApplication {
     CommandLineRunner initRunner(CreateData createData){
 
         return args -> {
-            log.info("Lancement du run SpringStockMvcApplication");
+            log.info("Lancement du run ContactsApplication");
             log.info("---------------");
             createData.runInit();
-            log.info("Fin du run SpringStockMvcApplication");
+            log.info("Fin du run ContactsApplication");
         };
     }
 }
