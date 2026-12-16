@@ -1,7 +1,7 @@
 package fr.fms.contacts.entities;
 
-import org.jetbrains.annotations.NotNull;
-
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -29,13 +29,15 @@ public class Contact {
     /**
      * The surname
      */
-    @NotNull
+    @NonNull
+    @NotBlank(message = "Le nom est obligatoire")
     private String secondName;
 
     /**
      * The First name
      */
     @NotNull
+    @NotBlank(message = "Le prénom est obligatoire")
     private String firstName;
 
     /**
