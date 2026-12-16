@@ -90,3 +90,10 @@ body {
     border-color: #3D3B38;
     color: #ffffff;
 }
+
+.site-footer {
+    width: 100%;
+    padding: 16px 0;
+    color: #6c757d;
+    text-align: center;
+}
