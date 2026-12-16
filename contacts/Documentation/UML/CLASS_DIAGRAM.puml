@@ -35,7 +35,7 @@ package "entities" {
 }
 
 package "dao" {
-  interface ContactDao {
+  interface ContactRepository {
     + save(contact: Contact): Contact
     + update(contact : Contact) : Contact
     + deleteById(id : Long) : boolean
@@ -45,7 +45,7 @@ package "dao" {
     + clearCategory(categoryId : Long) : void
   }
 
-  interface CategoryDao {
+  interface CategoryRepository {
     + save(category : Category) : Category
     + update(category : Category) : Category
     + deleteById(id : Long) : boolean
@@ -53,7 +53,7 @@ package "dao" {
     + findAll() : List<Category>
   }
 
-  interface MessageDao {
+  interface MessageRepository {
     + save(message : Message) : Message
     + findByContactId(contactId : Long) : List<Message>
   }
