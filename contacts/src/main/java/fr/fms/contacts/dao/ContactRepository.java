@@ -8,8 +8,6 @@ import org.springframework.data.domain.Pageable;
 import java.util.Optional;
 
 public interface ContactRepository extends JpaRepository<Contact, Long> {
-    // find all
-    Page<Contact> findAll(Pageable pageable);
 
     // Finds contacts whose first name contains the given the given text, ignoring case.
     Page<Contact> findByFirstNameIgnoreCaseContaining(String firstName, Pageable pageable)
