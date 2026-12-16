@@ -1,35 +1,41 @@
 <!doctype html>
-<!-- Notify the page that it will be using the Thymleaf template engine -->
 <html
-  lang="fr"
-  xmlns:th="http://www.thymeleaf.org"
-  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        lang="fr"
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
 >
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SpringContacts</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpringContacts</title>
 
-    <!-- Importing Bootstrap CSS -->
-    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
-    <!-- Favicon PNG -->
-    <link rel="icon" type="image/png" th:href="@{/img/logo.png}" />
-  </head>
-  <body>
-    <!-- Section on the navigation bar featuring a navigation menu -->
-    <nav class="navbar bg-body-tertiary">
-      <div class="container">
-        <a class="navbar-brand" th:href="@{/index}"> Contacts </a>
-        <div class="navbar-nav flex-row gap-3">
-          <a class="nav-link" th:href="@{/index}"> Accueil </a>
-          <a class="nav-link" th:href="@{/contact}"> Ajouter un contact </a>
-        </div>
-      </div>
+  <!-- Importing Bootstrap CSS -->
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+  <!-- Importing style CSS -->
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+  <!-- Favicon PNG -->
+  <link rel="icon" type="image/png" th:href="@{/img/logo.png}" />
+</head>
+<body class="d-flex flex-column min-vh-100 bg-transparent">
+<header class="container py-3">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <a th:href="@{/contacts}" class="d-inline-flex align-items-center text-decoration-none">
+      <img class="logo" th:src="@{/img/logo.png}" alt="Logo SpringContacts" />
+    </a>
+
+    <nav class="d-flex flex-wrap align-items-center gap-2" aria-label="Navigation principale">
+      <a id="btn-contacts" class="btn btn-custom" th:href="@{/contacts}">Contacts</a>
+      <a id="btn-contact" class="btn btn-custom" th:href="@{/contact}">Ajouter Contact</a>
+      <a id="btn-categories" class="btn btn-custom" th:href="@{/categories}">Catégories</a>
+      <a id="btn-category" class="btn btn-custom" th:href="@{/categorie}">Ajouter catégorie</a>
     </nav>
-    <main class="container mt-4" layout:fragment="content"></main>
-    <!-- section on the footer -->
-    <footer class="container mt-4 text-secondary">
-      SpringShop - FMS Academy
-    </footer>
-  </body>
+  </div>
+</header>
+
+<main class="container page-content my-4" layout:fragment="main"></main>
+
+<footer class="container py-3 mt-auto text-secondary">
+  SpringShop - FMS Academy
+</footer>
+</body>
 </html>
