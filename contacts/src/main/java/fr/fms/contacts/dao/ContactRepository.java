@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
 import java.util.List;
 
-public interface ContactDao extends JpaRepository<Contact, Long> {
+public interface ContactRepository extends JpaRepository<Contact, Long> {
     
     // find a contact by its first and second name
     Optional<Contact> findByFirstNameAndSecondName(String firstName, String secondName);
