@@ -7,30 +7,44 @@
     <title>Nos contacts</title>
 </head>
 <body>
-    <section layout:fragment="main">
-        <div th:if="${contactsPage.empty}" class="text-secondary">
-            Aucun contact trouvé pour le moment.
-        </div>
-        <div th:unless="${contactsPage.empty}" class="table-responsive">
-            <table class="table align-middle">
-                <thead>
-                <tr>
-                    <th>Nom</th>
-                    <th>Prénom</th>
-                    <th>Email</th>
-                    <th>Téléphone</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr th:each="contact : ${contactsPage.content}">
-                    <td th:text="${contact.secondName}">Dupont</td>
-                    <td th:text="${contact.firstName}">Marie</td>
-                    <td th:text="${contact.mail}">marie.dupont@exemple.fr</td>
-                    <td th:text="${contact.telephone}">0732064432</td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
+<section layout:fragment="main">
+    <div th:if="${contactsPage.empty}" class="text-secondary">
+        Aucun contact trouvé pour le moment.
+    </div>
+    <div th:unless="${contactsPage.empty}" class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+            <tr>
+                <th class="text-start">Nom</th>
+                <th class="text-start">Prénom</th>
+                <th class="text-start">Email</th>
+                <th class="text-start">Téléphone</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="contact : ${contactsPage.content}">
+                <td  class="text-start" th:text="${contact.secondName}">Dupont</td>
+                <td  class="text-start" th:text="${contact.firstName}">Marie</td>
+                <td  class="text-start" th:text="${contact.mail}">marie.dupont@exemple.fr</td>
+                <td  class="text-start" th:text="${contact.telephone}">0732064432</td>
+            </tr>
+            </tbody>
+        </table>
+        <nav th:if="${contactsPage != null and contactsPage.totalPages > 1}"
+             aria-label="Pagination des contacts"
+             class="mt-4">
+            <ul class="pagination list-unstyled d-flex flex-row flex-nowrap justify-content-center align-items-center gap-2">
+                <li class="page-item flex-shrink-0"
+                    th:each="i : ${#numbers.sequence(0, contactsPage.totalPages - 1)}"
+                    th:classappend="${i == contactsPage.number} ? 'active'">
+                    <a class="page-link text-nowrap"
+                       th:href="@{/contacts(page=${i}, size=${contactsPage.size}, keyword=${keyword}, categoryId=${categoryId})}"
+                       th:text="${i + 1}">1</a>
+                </li>
+            </ul>
+        </nav>
+
+    </div>
+</section>
 </body>
 </html>
