@@ -11,7 +11,10 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 
+// To use Logger
+@Slf4j
 @Service
 public class ContactService {
 
@@ -100,4 +103,17 @@ public class ContactService {
     public Page<Contact> getContactsByTelephone(String telephone, int page, int size) {
         return contactRepository.findByTelephoneContaining(telephone, PageRequest.of(page, size, Sort.by("firstName").ascending().and(Sort.by("secondName").ascending())));
     }
-}    
+
+    /** Delete a contact by ID 
+     * 
+     * @param id the ID of the contact to delete
+     */
+    @Transactional
+    public void deleteContactById(Long id) {
+        if (contactRepository.existsById(id)) {
+            contactRepository.deleteById(id);
+        } else {
+            log.error("Attempted to delete non-existent contact with ID: {}", id);
+        }
+    }
+}
