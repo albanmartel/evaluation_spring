@@ -1,7 +1,6 @@
 package fr.fms.contacts.entities;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -12,7 +11,7 @@ import lombok.NoArgsConstructor;
  */
 @Entity
 @Table(name = "contacts",
-    uniqueConstraints = @UniqueConstraint(name = "uk_contact_second_first_name", columnNames = {"firstName", "secondName"})
+        uniqueConstraints = @UniqueConstraint(name = "uk_contact_second_first_name", columnNames = {"firstName", "secondName"})
 )
 @Data
 @AllArgsConstructor
@@ -23,20 +22,18 @@ public class Contact {
      * Primary key generated automatically by the database using identity columns.
      */
     @Id
-    @GeneratedValue(strategy =  GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     /**
      * The surname
      */
-    @NonNull
     @NotBlank(message = "Le nom est obligatoire")
     private String secondName;
 
     /**
      * The First name
      */
-    @NotNull
     @NotBlank(message = "Le prénom est obligatoire")
     private String firstName;
 
