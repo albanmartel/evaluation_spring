@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- Notify the page that it will be using the Thymleaf template engine -->
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SpringContacts</title>
+
+    <!-- Importing Bootstrap CSS -->
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<!-- Section on the navigation bar featuring a navigation menu -->
+<nav class="navbar bg-body-tertiary">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/index}">
+            Contacts
+        </a>
+        <div class="navbar-nav flex-row gap-3">
+            <a class="nav-link" th:href="@{/index}">
+                Accueil
+            </a>
+            <a class="nav-link" th:href="@{/contact}">
+                Ajouter un contact
+            </a>
+        </div>
+    </div>
+</nav>
+<main class="container mt-4"
+      layout:fragment="content">
+</main>
+<!-- section on the footer -->
+<footer class="container mt-4 text-secondary">
+    SpringShop - FMS Academy
+</footer>
+</body>
+</html>
