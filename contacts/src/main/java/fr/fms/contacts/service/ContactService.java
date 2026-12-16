@@ -129,6 +129,7 @@ public class ContactService {
             contactRepository.deleteByFirstNameAndSecondName(firstName, secondName);
         } else {
             log.error("Attempted to delete non-existent contact with first name: {} and second name: {}", firstName, secondName);
+            throw new IllegalArgumentException("Impossible to delete non-existent contact");
         }
     }
 
@@ -142,6 +143,21 @@ public class ContactService {
         if (contactRepository.existsByFirstNameAndSecondName(contact.getFirstName(), contact.getSecondName())) {
             log.error("Attempted to create a contact that already exists with first name: {} and second name: {}", contact.getFirstName(), contact.getSecondName());
             throw new IllegalArgumentException("Contact already exists");
+        }
+        return contactRepository.save(contact);
+    }
+
+    /**
+     * Updates an existing contact in the database.
+     *
+     * @param contact the contact to update
+     * @return the updated contact
+     */
+    @Transactional
+    public Contact updateContact(Contact contact) {
+        if (!contactRepository.existsById(contact.getId())) {
+            log.error("Attempted to update non-existent contact with ID: {}", contact.getId());
+            throw new IllegalArgumentException("Contact does not exist");
         }
         return contactRepository.save(contact);
     }
