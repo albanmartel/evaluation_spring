@@ -1,27 +1,28 @@
-html, body {
-    height: 100%;
+html,
+body {
+    min-height: 100%;
     margin: 0;
 }
 
 body {
     display: flex;
     flex-direction: column;
-
     background-color: #F9F0E4;
 }
 
-/*On passe en flex le container principal : s'il n'y a pas assez d'articles pour remplir la page, cette zone s'agrandit pour occuper tout l'espace vide restant*/
+/* S'étend pour occuper l'espace vertical disponible avant le footer */
 .page-content {
-    flex: 1;
+    flex: 1 0 auto;
 }
 
-/*On force la dimension pour le logo pour qu'il ne soit pas trop gros */
-.logo{
-    width:150px;
+/* Dimensionne le logo tout en conservant ses proportions */
+.logo {
+    width: 44px;
     height: auto;
+    display: block;
 }
 
-/*On surcharge les classes boutons pour qu'ils soient de la couleur souhaitée*/
+/* Boutons personnalisés */
 .btn-custom {
     background-color: #7D7872;
     border-color: #7D7872;
@@ -29,9 +30,10 @@ body {
 }
 
 .btn-custom:hover,
+.btn-custom:focus-visible,
+.btn-custom:active,
 .btn-custom.active {
     background-color: #3D3B38;
-    border-color: #68635e;
+    border-color: #3D3B38;
     color: #ffffff;
 }
-
