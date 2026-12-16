@@ -40,6 +40,7 @@ public class Contact {
     /**
      * The address mail
      */
+    @Column(nullable = true)
     private String mail;
 
     /**
@@ -60,4 +61,9 @@ public class Contact {
      */
     @Column(columnDefinition = "TEXT", nullable = true)
     private String notes;
+
+    public Contact(String secondName, String firstName) {
+        this.secondName = secondName;
+        this.firstName = firstName;
+    }
 }
