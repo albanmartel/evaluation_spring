@@ -27,7 +27,28 @@ public class ContactControler {
         return "index";
     }
 
-    @GetMapping("contacts")
+    @GetMapping("/contact")
+    public String contact(@RequestParam(required = false) String filtre) {
+        log.info("Requête GET reçue sur /contact (filtre={})", filtre);
+
+        //return "contact";
+    }
+
+    @GetMapping("/category")
+    public String category(@RequestParam(required = false) String filtre) {
+        log.info("Requête GET reçue sur /category (filtre={})", filtre);
+
+        //return "category";
+    }
+
+    @GetMapping("/categories")
+    public String categories(@RequestParam(required = false) String filtre) {
+        log.info("Requête GET reçue sur /categoris (filtre={})", filtre);
+
+        //return "categories";
+    }
+
+    @GetMapping("/contacts")
     public String contacts(Model model,
                            @RequestParam(name = "page", defaultValue = "0") int page,
                            @RequestParam(name = "size", defaultValue = "5") int size) {
