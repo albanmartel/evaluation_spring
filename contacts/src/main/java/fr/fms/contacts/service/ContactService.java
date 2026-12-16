@@ -62,4 +62,16 @@ public class ContactService {
     public Page<Contact> getContactsBySecondName(String secondName, int page, int size) {
         return contactRepository.findBySecondNameIgnoreCaseContaining(secondName, PageRequest.of(page, size, Sort.by("firstName").ascending().and(Sort.by("secondName").ascending())));
     }
+
+    /**
+     * Retrieves a page of contacts whose email contains the given text, ignoring case.
+     *
+     * @param mail the text to search for in the email
+     * @param page the zero-based page number
+     * @param size the number of contacts per page
+     * @return a Spring Data Page containing the matching contacts for the requested page
+     */
+    public Page<Contact> getContactsByMail(String mail, int page, int size) {
+        return contactRepository.findByMailIgnoreCaseContaining(mail, PageRequest.of(page, size, Sort.by("firstName").ascending().and(Sort.by("secondName").ascending())));
+    }
 }
