@@ -7,7 +7,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-
 import jakarta.transaction.Transactional;
 
 @Service
@@ -40,4 +39,27 @@ public class ContactService {
         return contactRepository.findAll(PageRequest.of(page, size, Sort.by("firstName").ascending().and(Sort.by("secondName").ascending())));
     }
 
+    /**
+     * Retrieves a page of contacts whose first name contains the given text, ignoring case.
+     *
+     * @param firstName the text to search for in the first name
+     * @param page      the zero-based page number
+     * @param size      the number of contacts per page
+     * @return a Spring Data Page containing the matching contacts for the requested page
+     */
+    public Page<Contact> getContactsByFirstName(String firstName, int page, int size) {
+        return contactRepository.findByFirstNameIgnoreCaseContaining(firstName, PageRequest.of(page, size, Sort.by("firstName").ascending().and(Sort.by("secondName").ascending())));
+    }
+
+    /**
+     * Retrieves a page of contacts whose second name contains the given text, ignoring case.
+     *
+     * @param secondName the text to search for in the second name
+     * @param page       the zero-based page number
+     * @param size       the number of contacts per page
+     * @return a Spring Data Page containing the matching contacts for the requested page
+     */
+    public Page<Contact> getContactsBySecondName(String secondName, int page, int size) {
+        return contactRepository.findBySecondNameIgnoreCaseContaining(secondName, PageRequest.of(page, size, Sort.by("firstName").ascending().and(Sort.by("secondName").ascending())));
+    }
 }
