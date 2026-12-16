@@ -34,21 +34,30 @@ public class ContactControler {
     }
 
     @GetMapping("/contact")
-    public String contact(@RequestParam(required = false) String filtre) {
+    public String contact(Model model,
+                          @RequestParam(required = false) String filtre) {
+        Lorem lorem = LoremIpsum.getInstance();
+        model.addAttribute("loremIpsum", lorem.getParagraphs(2, 4));
         log.info("Requête GET reçue sur /contact (filtre={})", filtre);
 
         return "contact";
     }
 
     @GetMapping("/category")
-    public String category(@RequestParam(required = false) String filtre) {
+    public String category(Model model,
+                           @RequestParam(required = false) String filtre) {
+        Lorem lorem = LoremIpsum.getInstance();
+        model.addAttribute("loremIpsum", lorem.getParagraphs(2, 4));
         log.info("Requête GET reçue sur /category (filtre={})", filtre);
 
         return "category";
     }
 
     @GetMapping("/categories")
-    public String categories(@RequestParam(required = false) String filtre) {
+    public String categories(Model model,
+                             @RequestParam(required = false) String filtre) {
+        Lorem lorem = LoremIpsum.getInstance();
+        model.addAttribute("loremIpsum", lorem.getParagraphs(2, 4));
         log.info("Requête GET reçue sur /categoris (filtre={})", filtre);
 
         return "categories";
@@ -64,6 +73,4 @@ public class ContactControler {
 
         return "contacts";
     }
-
-
 }
