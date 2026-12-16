@@ -27,6 +27,7 @@ body {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: nowrap;
     gap: 16px;
 }
 
@@ -34,6 +35,7 @@ body {
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
+    width: auto;
     text-decoration: none;
 }
 
@@ -49,11 +51,14 @@ body {
     flex-direction: row;
     align-items: center;
     justify-content: flex-end;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 10px;
+    margin-left: auto;
 }
 
 .nav-buttons .btn {
+    display: inline-flex;
+    align-items: center;
     white-space: nowrap;
 }
 
@@ -66,13 +71,6 @@ body {
     background-color: transparent;
     border: none;
     box-shadow: none;
-}
-
-/* Pied de page collé en bas */
-.site-footer {
-    width: 100%;
-    padding: 16px 0;
-    color: #6c757d;
 }
 
 /* Boutons personnalisés */
@@ -91,9 +89,18 @@ body {
     color: #ffffff;
 }
 
+/* Pied de page collé en bas */
 .site-footer {
     width: 100%;
     padding: 16px 0;
     color: #6c757d;
     text-align: center;
+}
+
+/* Adaptation écrans étroits (en fin de fichier) */
+@media (max-width: 767.98px) {
+    .nav-buttons {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
 }
