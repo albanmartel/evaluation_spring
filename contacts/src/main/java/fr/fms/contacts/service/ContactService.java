@@ -117,7 +117,8 @@ public class ContactService {
         }
     }
 
-    /** Delete a contact by first and second name
+    /** 
+     * Delete a contact by first and second name
      * 
      * @param firstName the first name of the contact to delete
      * @param secondName the second name of the contact to delete
@@ -129,5 +130,19 @@ public class ContactService {
         } else {
             log.error("Attempted to delete non-existent contact with first name: {} and second name: {}", firstName, secondName);
         }
+    }
+
+    /**
+     * Creates a new contact in the database.
+     * 
+     * @param contact the contact to create
+     */
+    @Transactional
+    public Contact createContact(Contact contact){
+        if (contactRepository.existsByFirstNameAndSecondName(contact.getFirstName(), contact.getSecondName())) {
+            log.error("Attempted to create a contact that already exists with first name: {} and second name: {}", contact.getFirstName(), contact.getSecondName());
+            throw new IllegalArgumentException("Contact already exists");
+        }
+        return contactRepository.save(contact);
     }
 }
