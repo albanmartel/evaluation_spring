@@ -1,14 +1,6 @@
 # evaluation_spring
 Java Spring Evaluation Project
 
-## clone the project
-
-To clone the project, run the following Git command:
-
-```bash
-git clone https://github.com/albanmartel/evaluation_spring.git
-```
-
 ## Versions
 
 This project is being developed using :
@@ -37,3 +29,39 @@ is defined by: surname, first name, email, telephone number, address and any oth
 
 Bonus: Afterwards, it would be interesting to implement the sending and receiving of
 messages to a contact (without managing the email server, of course)
+
+## Start the project
+
+What you need to do to get the project started.
+
+### 1. First, clone the project using Git.
+
+```bash
+git clone https://github.com/albanmartel/evaluation_spring.git
+```
+### 2. Next, create an environment variables file named `.env`.
+
+In the project root directory, create a new environment variables file named __".env"__
+
+The `.env` file:
+```text
+DB_OS=MariaDB
+DB_ENGINE=jdbc:mariadb
+DB_HOST=localhost
+DB_PORT=3306
+DB_NAME=<database name>
+DB_USERNAME=<username with write permissions for the database>
+DB_PASSWORD=<your username's password>
+```
+
+3. Download the dependencies using Maven.
+
+```bash
+mvn clean install
+```
+
+4. Finally, run the Maven command.
+
+```bash
+mvn spring-boot:run
+```
