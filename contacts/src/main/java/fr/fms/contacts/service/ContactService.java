@@ -1,6 +1,11 @@
 package fr.fms.contacts.service;
 
+import fr.fms.contacts.dao.ContactRepository;
+import fr.fms.contacts.entities.Contact;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import jakarta.transaction.Transactional;
@@ -9,7 +14,30 @@ import jakarta.transaction.Transactional;
 @Transactional
 public class ContactService {
 
-    @Autowired
-    
+    private final ContactRepository contactRepository;
+
+    public ContactService(ContactRepository contactRepository) {
+        this.contactRepository = contactRepository;
+    }
+
+    /**
+     * Retrieve a list of contacts using the Java List collection
+     *
+     * @return a Java List collection containing the contacts
+     */
+    public List<Contact> getAllContacts() {
+        return ContactRepository.findAll();
+    }
+
+    /**
+     * Retrieves a page of contacts, sorted by first name and then by second name in ascending order.
+     *
+     * @param page the zero-based page number
+     * @param size the number of contacts per page
+     * @return a Spring Data Page containing the contacts for the requested page
+     */
+    public Page<Contact> getContactsByPage(int page, int size) {
+        return contactRepository.findAll(PageRequest.of(page, size, Sort.by("firstName").ascending().and(Sort.by("secondName").ascending())));
+    }
 
 }
