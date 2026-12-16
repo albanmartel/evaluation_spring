@@ -81,6 +81,36 @@ body {
     box-shadow: none;
 }
 
+.pagination {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    padding-left: 0;
+    gap: 8px;
+}
+
+.pagination .page-item {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: auto;
+    list-style: none;
+}
+
+.pagination .page-link {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    width: auto;
+}
+
+.table th,
+.table td {
+    text-align: left;
+}
+
 /* Boutons personnalisés */
 .btn-custom {
     background-color: #7D7872;
