@@ -4,6 +4,7 @@ import fr.fms.contacts.dao.ContactRepository;
 import fr.fms.contacts.entities.Contact;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -31,6 +32,15 @@ public class ContactService {
      */
     public List<Contact> getAllContacts() {
         return contactRepository.findAll();
+    }
+
+    /**
+     * Retrieve a contact by its ID
+     * @param id the ID of the contact to retrieve
+     * @return the contact with the specified ID
+     */
+    public Optional<Contact> getContactById(Long id) {
+        return contactRepository.findById(id);
     }
 
     /**
