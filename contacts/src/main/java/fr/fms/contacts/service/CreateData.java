@@ -28,30 +28,36 @@ public class CreateData{
         Contact c2 = new Contact("Dejean", "Jade");
         c2.setAddress("103, Avenue de la Mairie 21000 Dijon, France");
         c2.setTelephone("06 75 92 36 13");
+        c2.setMail("jade.dejean@example.com");
         contactRepository.save(c2);
 
         Contact c3 = new Contact("Leroy", "Léo");
         c3.setAddress("150 Place Marcel Pagnol, 31684 Montpellier, France");
         c3.setTelephone("06 75 92 36 99");
+        c3.setMail("leo.leroy.montpellier@aol.com");
         contactRepository.save(c3);
 
         Contact c4 = new Contact("Lambert", "Marine");
         c4.setAddress("152 Chemin du Commerce, 44516 Nantes, France");
+        c4.setMail("marine.lambert@yahoo.com");
         c4.setTelephone("04 38 28 20 65");
         contactRepository.save(c4);
 
         Contact c5 = new Contact("Lambert", "Hugo");
         c5.setAddress("78 Avenue des Fleurs,  06281 Nice, France");
+        c5.setMail("hugo.lambert@mairie-de-nice.fr");
         c5.setTelephone("01 55 44 15 53");
         contactRepository.save(c5);
 
         Contact c6 = new Contact("David", "Gabriel");
         c6.setAddress("120 Boulevard du Général de Gaulle 49307 Angers, France");
+        c6.setMail("david.gabriel@wanadoo.fr");
         c6.setTelephone("03 49 66 45 13");
         contactRepository.save(c6);
 
         Contact c7 = new Contact("Mercier", "Arthur");
         c7.setAddress("83 Chemin de la Paix, 75809 Paris, France");
+        c7.setMail("arthur.mercier@sfr.fr");
         c7.setTelephone("01 63 96 86 96");
         contactRepository.save(c7);
 
@@ -66,6 +72,84 @@ public class CreateData{
         c9.setTelephone("+33 7 13 56 22 61");
         c9.setMail("lucie.rous41@outlook.fr");
         contactRepository.save(c9);
+
+        Contact c10 = new Contact("Isaac", "Newton");
+        c10.setAddress("1 place Jules Gesde, 92999 Clichy, France");
+        c10.setTelephone("+44 1 41 06 78 79");
+        c10.setMail("isaac.newton@apple.uk");
+        contactRepository.save(c10);
+
+        Contact c11 = new Contact("Cài", "Lù");
+        c11.setAddress("Cité impérial Nord de la place  Tian'anmen, Pekin, Chine");
+        c11.setTelephone("+86 38 41 06 78 79");
+        c11.setMail("cai.lu@old.imperial.china.cn");
+        contactRepository.save(c11);
+
+        Contact c12 = new Contact("Cài", "Lù");
+        c12.setAddress("Cité impérial Nord de la place  Tian'anmen, Pekin, Chine");
+        c12.setTelephone("+86 38 41 06 78 79");
+        c12.setMail("cai.lu@old.imperial.china.cn");
+        contactRepository.save(c12);
+
+        Contact c13 = new Contact("Marie", "Curie");
+        c13.setAddress("12 rue des Étoiles, Ville-Imaginaire");
+        c13.setTelephone("+00 000 000 001");
+        c13.setMail("marie.curie@example.com");
+        contactRepository.save(c13);
+
+        Contact c14 = new Contact("Simone", "de Beauvoir");
+        c14.setAddress("8 avenue des Lettres, Ville-Imaginaire");
+        c14.setTelephone("+00 000 000 002");
+        c14.setMail("simone.debeauvoir@example.com");
+        contactRepository.save(c14);
+
+        Contact c15 = new Contact("Christophus", "Colombus");
+        c15.setAddress("25 place des Navigateurs, Ville-Imaginaire");
+        c15.setTelephone("+00 000 000 003");
+        c15.setMail("christophus.colombus@example.com");
+        contactRepository.save(c15);
+
+        Contact c16 = new Contact("Lady", "Diana");
+        c16.setAddress("4 allée des Roses, Ville-Imaginaire");
+        c16.setTelephone("+00 000 000 004");
+        c16.setMail("lady.diana@example.com");
+        contactRepository.save(c16);
+
+        Contact c17 = new Contact("Albert", "Einstein");
+        c17.setAddress("19 rue de la Relativité, Ville-Imaginaire");
+        c17.setTelephone("+00 000 000 005");
+        c17.setMail("albert.einstein@example.com");
+        contactRepository.save(c17);
+
+        Contact c18 = new Contact("Françoise", "d'Aubigné");
+        c18.setAddress("3 chemin du Grand Siècle, Ville-Imaginaire");
+        c18.setTelephone("+00 000 000 006");
+        c18.setMail("francoise.aubigne@example.com");
+        contactRepository.save(c18);
+
+        Contact c19 = new Contact("Léonard", "de Vinci");
+        c19.setAddress("16 boulevard des Inventeurs, Ville-Imaginaire");
+        c19.setTelephone("+00 000 000 007");
+        c19.setMail("leonard.devincі@example.com");
+        contactRepository.save(c19);
+
+        Contact c20 = new Contact("Nelson", "Mandela");
+        c20.setAddress("7 rue de la Liberté, Ville-Imaginaire");
+        c20.setTelephone("+00 000 000 008");
+        c20.setMail("nelson.mandela@example.com");
+        contactRepository.save(c20);
+
+        Contact c21 = new Contact("Ada", "Lovelace");
+        c21.setAddress("11 avenue des Algorithmes, Ville-Imaginaire");
+        c21.setTelephone("+00 000 000 009");
+        c21.setMail("ada.lovelace@example.com");
+        contactRepository.save(c21);
+
+        Contact c22 = new Contact("Charles", "Darwin");
+        c22.setAddress("2 impasse des Galápagos, Ville-Imaginaire");
+        c22.setTelephone("+00 000 000 010");
+        c22.setMail("charles.darwin@example.com");
+        contactRepository.save(c22);
 
         log.info("Fin de la création de données pour la BD");
     }
