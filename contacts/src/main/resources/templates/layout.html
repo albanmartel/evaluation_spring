@@ -10,33 +10,46 @@
   <title>SpringContacts</title>
 
   <!-- Importing Bootstrap CSS -->
-  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
-  <!-- Importing style CSS -->
+  <link rel="stylesheet" th:href="@{/css/boostrap.min.css}" />
+  <!-- Importing Bootstrap CSS -->
   <link rel="stylesheet" th:href="@{/css/style.css}" />
   <!-- Favicon PNG -->
   <link rel="icon" type="image/png" th:href="@{/img/logo.png}" />
 </head>
 <body>
-<header class="site-header">
-  <div class="container header-inner">
-    <a th:href="@{/index}" class="brand-link">
-      <img class="logo" th:src="@{/img/logo.png}" alt="Logo SpringContacts" />
-    </a>
-
-    <nav class="nav-buttons" aria-label="Navigation principale">
-      <a id="btn-contacts" class="btn btn-custom" th:href="@{/contacts}">Contacts</a>
-      <a id="btn-contact" class="btn btn-custom" th:href="@{/contact}">Ajouter Contact</a>
-      <a id="btn-categories" class="btn btn-custom" th:href="@{/categories}">Catégories</a>
-      <a id="btn-category" class="btn btn-custom" th:href="@{/category}">Ajouter catégorie</a>
-    </nav>
-  </div>
+<!-- Header for accessing the menu and navigating the app -->
+<header>
+  <nav class="navbar bg-body-tertiary">
+    <div class="container">
+      <a class="navbar-brand" th:href="@{/index}">
+        <img class="logo" th:src="@{/img/logo.png}" alt="Logo SpringContacts" />
+      </a>
+      <div class="navbar-nav flex-row gap-3">
+        <a class="nav-link" th:href="@{/index}">
+          Accueil
+        </a>
+        <a class="nav-link" th:href="@{/contacts}">
+          Contacts
+        </a>
+        <a class="nav-link" th:href="@{/contact}">
+          Ajouter un article
+        </a>
+        <a class="nav-link" th:href="@{/categories}">
+          Catégories
+        </a>
+        <a class="nav-link" th:href="@{/category}">
+          Ajouter une catégorie
+        </a>
+      </div>
+    </div>
+  </nav>
 </header>
-<main class="page-content" layout:fragment="main"></main>
+<!-- A fragment that will be replaced by the content of a ‘main’ section from another template -->
+<main class="container mt-4" layout:fragment="main"></main>
 
-<footer class="site-footer">
-  <div class="container text-center">
+<!-- a footer to display the website’s brand -->
+<footer class="container mt-4 text-secondary">
     Spring Contacts - @FMS Academy 2026
-  </div>
 </footer>
 </body>
 </html>
