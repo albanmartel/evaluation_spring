@@ -62,7 +62,7 @@ public class Contact {
     @Column(columnDefinition = "TEXT", nullable = true)
     private String notes;
 
-    public Contact(String secondName, String firstName) {
+    public Contact(String firstName, String secondName) {
         this.secondName = secondName;
         this.firstName = firstName;
     }
