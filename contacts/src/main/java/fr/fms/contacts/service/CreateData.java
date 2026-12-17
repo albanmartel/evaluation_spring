@@ -18,9 +18,44 @@ public class CreateData{
 
     public void runInit() {
         log.info("Démarrage de la création de données pour la BD");
+        Contact c01 = new Contact("Olivier", "Tarta");
+        c01.setAddress("119 chemin des Données Fictives, 85000 La Roche-sur-Yon, France");
+        c01.setMail("olivier.tarta@msn.com");
+        c01.setTelephone("+33 07 89 54 12 78");
+        contactRepository.save(c01);
+
+        Contact c02 = new Contact("Sabrina", "Loulou");
+        c02.setAddress("118 impasse des Fixtures, 27000 Evreux, France");
+        c02.setMail("sabrina.loulou@gandhi.com");
+        c02.setTelephone("07 89 54 12 78");
+        contactRepository.save(c02);
+
+        Contact c03 = new Contact("Paco", "Rabanne");
+        c03.setAddress("133 rue des Tests, 76600 Le Havre, France");
+        c03.setMail("sabrina.loulou@gandhi.com");
+        c03.setTelephone("06 89 54 12 78");
+        contactRepository.save(c03);
+
+        Contact c04 = new Contact("Stella", "Dornut");
+        c04.setAddress("59 place du Prototype, Bâtiment Test C, 59100 Roubaix, France");
+        c04.setMail("stella.dornut@hotmail.com");
+        c04.setTelephone("04 89 54 12 78");
+        contactRepository.save(c04);
+
+        Contact c05 = new Contact("Kevin", "Degree");
+        c05.setAddress("59 place du Prototype, 97400 Saint-Denis, La Réunion, France");
+        c05.setMail("kevin.degret@frostmail.com");
+        c05.setTelephone("01 74 41 28 78");
+        contactRepository.save(c05);
+
+        Contact c06 = new Contact("Eve", "Adam");
+        c06.setAddress("88 allée de la libération, 93300 Vincennes, France");
+        c06.setMail("eve.adam@numericable.fr");
+        c06.setTelephone("01 04 01 28 08");
+        contactRepository.save(c06);
 
         Contact c1 = new Contact("Bertrand", "Claire");
-        c1.setAddress("27 Rue de la Paix 75012 Paris, France");
+        c1.setAddress("168 boulevard des Exemples, France");
         c1.setMail("claire.bertrand@example.com");
         c1.setTelephone("+33 05 18 34 73 84");
         contactRepository.save(c1);
