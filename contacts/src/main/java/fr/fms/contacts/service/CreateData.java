@@ -79,10 +79,10 @@ public class CreateData{
         c10.setMail("isaac.newton@apple.uk");
         contactRepository.save(c10);
 
-        Contact c11 = new Contact("Cài", "Lù");
-        c11.setAddress("Cité impérial Nord de la place  Tian'anmen, Pekin, Chine");
-        c11.setTelephone("+86 38 41 06 78 79");
-        c11.setMail("cai.lu@old.imperial.china.cn");
+        Contact c11 = new Contact("Alice", "Caroll");
+        c11.setAddress("The Liddell Building, 58-60 Iffley Road, Oxford, OX4 1EQ, United Kingdom.");
+        c11.setTelephone("+44 01866 206999");
+        c11.setMail("alice.caroll@unilocal.co.uk");
         contactRepository.save(c11);
 
         Contact c12 = new Contact("Cài", "Lù");
