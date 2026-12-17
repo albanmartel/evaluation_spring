@@ -10,8 +10,18 @@
   </head>
   <body>
   <section layout:fragment="main">
-    Contenu du contact
-    <p th:text="${loremIpsum}"></p>
+    <div th:if="${contact != null}">
+      <p th:text="${contact.secondName}"></p>
+    </div>
+
+    <div th:unless="${contact != null}">
+      <span th:if="${id != null}">
+        Aucun contact ne correspond à cet ID : <span th:text="${id}">ID</span>
+      </span>
+          <span th:if="${id == null}">
+        Aucun ID n’a été fourni.
+      </span>
+    </div>
   </section>
   </body>
 </html>
