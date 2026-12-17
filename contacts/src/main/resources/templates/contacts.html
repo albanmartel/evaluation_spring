@@ -26,12 +26,33 @@
                 </thead>
                 <tbody>
                 <tr th:each="contact : ${contactsPage.content}">
-                    <td  class="text-start" th:text="${contact.id}">1</td>
-                    <td  class="text-start" th:text="${contact.secondName}">Dupont</td>
-                    <td  class="text-start" th:text="${contact.firstName}">Marie</td>
-                    <td  class="text-start" th:text="${contact.mail}">marie.dupont@exemple.fr</td>
-                    <td  class="text-start" th:text="${contact.telephone}">0732064432</td>
                     <td>
+                        <a class="d-block text-reset text-decoration-none"
+                           th:href="@{/contact(id=${contact.id})}"
+                           th:text="${contact.id}">1</a>
+                    </td>
+                    <td>
+                        <a class="d-block text-reset text-decoration-none"
+                           th:href="@{/contact(id=${contact.id})}"
+                           th:text="${contact.secondName}">Dupont</a>
+                    </td>
+                    <td>
+                        <a class="d-block text-reset text-decoration-none"
+                           th:href="@{/contact(id=${contact.id})}"
+                           th:text="${contact.firstName}">Marie</a>
+                    </td>
+                    <td>
+                        <a class="d-block text-reset text-decoration-none"
+                           th:href="@{/contact(id=${contact.id})}"
+                           th:text="${contact.mail}">marie.dupont@exemple.fr</a>
+                    </td>
+                    <td>
+                        <a class="d-block text-reset text-decoration-none"
+                           th:href="@{/contact(id=${contact.id})}"
+                           th:text="${contact.telephone}">0732064432</a>
+                    </td>
+                </tr>
+                <td>
                         <form th:action="@{/delete}" method="post">
                             <input type="hidden" name="id" th:value="${contact.id}">
                             <input type="hidden" name="page" th:value="${contactsPage.number}">
