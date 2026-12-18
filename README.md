@@ -54,13 +54,13 @@ DB_USERNAME=<username with write permissions for the database>
 DB_PASSWORD=<your username's password>
 ```
 
-3. Download the dependencies using Maven.
+## 3. Download the dependencies using Maven.
 
 ```bash
 mvn clean install
 ```
 
-4. Finally, run the Maven command.
+## 4. Finally, run the Maven command.
 
 ```bash
 mvn spring-boot:run
