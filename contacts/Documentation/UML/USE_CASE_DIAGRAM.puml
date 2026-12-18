@@ -10,7 +10,7 @@ rectangle "Contacts" {
   usecase "Message management" as UC_Messages
 }
 
-U --> UC_Contacts
-U --> UC_Categories
-U --> UC_Messages
+U -- UC_Contacts
+U -- UC_Categories
+U -- UC_Messages
 @enduml
