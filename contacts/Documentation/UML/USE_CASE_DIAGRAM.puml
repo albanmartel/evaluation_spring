@@ -1,16 +1,33 @@
 @startuml
 left to right direction
-skinparam packageStyle rectangle
 
 actor "User" as U
 
 rectangle "Contacts" {
-  usecase "Contact management" as UC_Contacts
-  usecase "Category management" as UC_Categories
-  usecase "Message management" as UC_Messages
+  usecase "Manage contacts" as UC_Contacts
+  usecase "Manage categories" as UC_Categories
+  usecase "Manage messages" as UC_Messages
 }
 
 U -- UC_Contacts
 U -- UC_Categories
 U -- UC_Messages
+
+note right of UC_Contacts
+  • List and view contacts
+  • Search and filter (by category)
+  • Add, edit, or delete a contact
+end note
+
+note right of UC_Categories
+  • List and view categories
+  • Add, edit, or delete a category
+  • Categorize a contact (optional)
+end note
+
+note right of UC_Messages
+  Bonus:
+  • Send and receive messages
+    (no mail server management)
+end note
 @enduml
