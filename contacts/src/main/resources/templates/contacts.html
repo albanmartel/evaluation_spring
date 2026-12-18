@@ -51,7 +51,6 @@
                            th:href="@{/contact(id=${contact.id})}"
                            th:text="${contact.telephone}">0732064432</a>
                     </td>
-                </tr>
                 <td>
                         <form th:action="@{/delete}" method="post">
                             <input type="hidden" name="id" th:value="${contact.id}">
