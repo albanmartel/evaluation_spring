@@ -86,6 +86,13 @@ public class ContactControler {
         return "category";
     }
 
+    /**
+     * Displays the list of categories, optionally filtered by the supplied value.
+     *
+     * @param model the model used to pass attributes to the view
+     * @param filtre the optional filter used to select categories to display
+     * @return the name of the view to render
+     */
     @GetMapping("/categories")
     public String categories(Model model,
                              @RequestParam(required = false) String filtre) {
