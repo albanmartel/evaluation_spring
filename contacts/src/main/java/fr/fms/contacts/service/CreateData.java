@@ -1,5 +1,6 @@
 package fr.fms.contacts.service;
 
+import jdk.jfr.Category;
 import org.springframework.stereotype.Component;
 
 import fr.fms.contacts.dao.ContactRepository;
@@ -12,12 +13,22 @@ public class CreateData{
 
     private final ContactRepository contactRepository;
 
-    public CreateData(ContactRepository contactRepository) {
+    private final CategoryRepository categoryRepository;
+
+    public CreateData(ContactRepository contactRepository, CategoryRepository categoryRepository) {
         this.contactRepository = contactRepository;
+        this.categoryRepository = categoryRepository;
     }
 
     public void runInit() {
         log.info("Démarrage de la création de données pour la BD");
+        Category professionalCategory = new Category("Professional",
+                "Contacts related to work, including colleagues, clients, business partners, and professional service providers.");
+        Category privateCategory = new Category("Private",
+                "Personal contacts, such as family members, friends, and other people you know outside of work."
+        );
+        categoryRepository.save(professionalCategory);
+        categoryRepository.save(privateCategory);
         Contact c01 = new Contact("Olivier", "Tarta");
         c01.setAddress("119 chemin des Données Fictives, 85000 La Roche-sur-Yon, France");
         c01.setMail("olivier.tarta@msn.com");
