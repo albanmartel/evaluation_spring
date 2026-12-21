@@ -109,4 +109,9 @@ package "controller" {
   ContactController --> ContactService
   MessageController --> MessageService
 }
+
+' Dépendances des repositories vers les entités gérées
+ContactRepository ..> Contact
+CategoryRepository ..> Category
+MessageRepository ..> Message
 @enduml
