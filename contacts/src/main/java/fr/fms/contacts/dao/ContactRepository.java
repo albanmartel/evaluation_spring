@@ -2,10 +2,14 @@ package fr.fms.contacts.dao;
 
 import fr.fms.contacts.entities.Contact;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import java.util.Optional;
+import java.util.List;
+
 
 public interface ContactRepository extends JpaRepository<Contact, Long> {
 
@@ -32,6 +36,10 @@ public interface ContactRepository extends JpaRepository<Contact, Long> {
 
     //find all contacts containing a part of their telephone number
     Page<Contact> findByTelephoneContaining(String telephone, Pageable page);
+
+    //find all contacts members of a category
+    @Query("SELECT c FROM Contact c WHERE c.category.idCategory = :categoryId")
+    Page<Contact> findByCategoryId(@Param("categoryId") Long categoryId, Pageable pageable);
 
     //delete a contact by its first and second name
     void deleteByFirstNameAndSecondName(String firstName, String secondName);
