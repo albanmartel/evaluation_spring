@@ -1,7 +1,6 @@
 package fr.fms.contacts.service;
 
 import org.springframework.stereotype.Component;
-import fr.fms.contacts.entities.*;
 
 import fr.fms.contacts.dao.ContactRepository;
 import fr.fms.contacts.dao.CategoryRepository;
@@ -35,24 +34,28 @@ public class CreateData{
         c01.setAddress("119 chemin des Données Fictives, 85000 La Roche-sur-Yon, France");
         c01.setMail("olivier.tarta@msn.com");
         c01.setTelephone("+33 07 89 54 12 78");
+        c01.setCategory(professionalCategory);
         contactRepository.save(c01);
 
         Contact c02 = new Contact("Sabrina", "Loulou");
         c02.setAddress("118 impasse des Fixtures, 27000 Evreux, France");
         c02.setMail("sabrina.loulou@gandhi.com");
         c02.setTelephone("07 89 54 12 78");
+        c02.setCategory(professionalCategory);
         contactRepository.save(c02);
 
         Contact c03 = new Contact("Paco", "Rabanne");
         c03.setAddress("133 rue des Tests, 76600 Le Havre, France");
         c03.setMail("sabrina.loulou@gandhi.com");
         c03.setTelephone("06 89 54 12 78");
+        c02.setCategory(privateCategory);
         contactRepository.save(c03);
 
         Contact c04 = new Contact("Stella", "Dornut");
         c04.setAddress("59 place du Prototype, Bâtiment Test C, 59100 Roubaix, France");
         c04.setMail("stella.dornut@hotmail.com");
         c04.setTelephone("04 89 54 12 78");
+        c04.setCategory(privateCategory);
         contactRepository.save(c04);
 
         Contact c05 = new Contact("Kevin", "Degree");
@@ -65,6 +68,7 @@ public class CreateData{
         c06.setAddress("88 allée de la libération, 93300 Vincennes, France");
         c06.setMail("eve.adam@numericable.fr");
         c06.setTelephone("01 04 01 28 08");
+        c06..setCategory(professionalCategory);
         contactRepository.save(c06);
 
         Contact c1 = new Contact("Bertrand", "Claire");
@@ -83,24 +87,28 @@ public class CreateData{
         c3.setAddress("150 Place Marcel Pagnol, 31684 Montpellier, France");
         c3.setTelephone("06 75 92 36 99");
         c3.setMail("leo.leroy.montpellier@aol.com");
+        c3.setCategory(privateCategory);
         contactRepository.save(c3);
 
         Contact c4 = new Contact("Lambert", "Marine");
         c4.setAddress("152 Chemin du Commerce, 44516 Nantes, France");
         c4.setMail("marine.lambert@yahoo.com");
         c4.setTelephone("04 38 28 20 65");
+        c5.setCategory(privateCategory);
         contactRepository.save(c4);
 
         Contact c5 = new Contact("Lambert", "Hugo");
         c5.setAddress("78 Avenue des Fleurs,  06281 Nice, France");
         c5.setMail("hugo.lambert@mairie-de-nice.fr");
         c5.setTelephone("01 55 44 15 53");
+        c5.setCategory(privateCategory);
         contactRepository.save(c5);
 
         Contact c6 = new Contact("David", "Gabriel");
         c6.setAddress("120 Boulevard du Général de Gaulle 49307 Angers, France");
         c6.setMail("david.gabriel@wanadoo.fr");
         c6.setTelephone("03 49 66 45 13");
+        c6.setCategory(professionalCategory);
         contactRepository.save(c6);
 
         Contact c7 = new Contact("Mercier", "Arthur");
@@ -113,6 +121,7 @@ public class CreateData{
         c8.setAddress("57 rue Pasteur, 75027 Paris, France");
         c8.setTelephone("+33 6 15 31 45 15");
         c8.setMail("simone1971@gmail.com");
+        c8.setCategory(professionalCategory);
         contactRepository.save(c8);
 
         Contact c9 = new Contact("Rousseau", "Lucie");
@@ -125,6 +134,7 @@ public class CreateData{
         c10.setAddress("1 place Jules Gesde, 92999 Clichy, France");
         c10.setTelephone("+44 1 41 06 78 79");
         c10.setMail("isaac.newton@apple.uk");
+        c10.setCategory(professionalCategory);
         contactRepository.save(c10);
 
         Contact c11 = new Contact("Alice", "Caroll");
@@ -143,6 +153,7 @@ public class CreateData{
         c13.setAddress("12 rue des Étoiles, Ville-Imaginaire");
         c13.setTelephone("+00 000 000 001");
         c13.setMail("marie.curie@example.com");
+        c13.setCategory(professionalCategory);
         contactRepository.save(c13);
 
         Contact c14 = new Contact("Simone", "de Beauvoir");
