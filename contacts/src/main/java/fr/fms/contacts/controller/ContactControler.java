@@ -43,6 +43,15 @@ public class ContactControler {
         return "index";
     }
 
+
+    /**
+     * Displays the contact page and, if an ID is provided, loads the
+     * corresponding contact into the model.
+     *
+     * @param model the model used to pass attributes to the view
+     * @param id the optional ID of the contact to load
+     * @return the name of the view to render
+     */
     @GetMapping("/contact")
     public String contact(Model model,
                           @RequestParam(name = "id", required = false) Long id) {
