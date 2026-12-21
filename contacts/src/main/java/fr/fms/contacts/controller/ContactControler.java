@@ -49,7 +49,7 @@ public class ContactControler {
      * corresponding contact into the model.
      *
      * @param model the model used to pass attributes to the view
-     * @param id the optional ID of the contact to load
+     * @param id    the optional ID of the contact to load
      * @return the name of the view to render
      */
     @GetMapping("/contact")
@@ -65,80 +65,88 @@ public class ContactControler {
 
         model.addAttribute("id", id);
 
-            return "contact";
+        return "contact";
+    }
+
+    /**
+     * Displays the category identified by the supplied ID.
+     * The page provides options to edit or delete that category.
+     *
+     * @param model the model used to pass attributes to the view
+     * @param id the ID of the category to display and manage
+     * @return the name of the view to render
+     */
+    @GetMapping("/category")
+    public String category(Model model,
+                           @RequestParam(required = false) String filtre) {
+        Lorem lorem = LoremIpsum.getInstance();
+        model.addAttribute("loremIpsum", lorem.getParagraphs(2, 4));
+        log.info("Requête GET reçue sur /category (filtre={})", filtre);
+
+        return "category";
+    }
+
+    @GetMapping("/categories")
+    public String categories(Model model,
+                             @RequestParam(required = false) String filtre) {
+        Lorem lorem = LoremIpsum.getInstance();
+        model.addAttribute("loremIpsum", lorem.getParagraphs(2, 4));
+        log.info("Requête GET reçue sur /categories (filtre={})", filtre);
+
+        return "categories";
+    }
+
+    /**
+     * Displays a paginated list of contacts.
+     *
+     * @param model the model used to pass data to the view
+     * @param page  the page number to display (defaults to 0)
+     * @param size  the number of contacts per page (defaults to 10)
+     * @return the name of the contacts view
+     */
+    @GetMapping("/contacts")
+    public String contacts(Model model,
+                           @RequestParam(name = "page", defaultValue = "0") int page,
+                           @RequestParam(name = "size", defaultValue = "10") int size) {
+        log.info("Requête GET reçue sur /contacts (page={}) (size={})", page, size);
+        if (page < 0) {
+            page = 0;
         }
+        Page<Contact> contactsPage = contactService.getContactsByPage(page, size);
+        model.addAttribute("contactsPage", contactsPage);
 
-        @GetMapping("/category")
-        public String category (Model model,
-                @RequestParam(required = false) String filtre){
-            Lorem lorem = LoremIpsum.getInstance();
-            model.addAttribute("loremIpsum", lorem.getParagraphs(2, 4));
-            log.info("Requête GET reçue sur /category (filtre={})", filtre);
+        return "contacts";
+    }
 
-            return "category";
-        }
+    /**
+     * Deletes a contact and redirects to the contacts page.
+     *
+     * @param id                 the ID of the contact to delete
+     * @param page               the page number to return to (defaults to 0)
+     * @param keyword            the search keyword to preserve in the redirect (defaults to an empty string)
+     * @param categoryId         the optional category ID
+     * @param redirectAttributes attributes to include in the redirect URL
+     * @return a redirect to the contacts page
+     */
+    @PostMapping("/delete")
+    public String deleteContact(@RequestParam("id") Long id,
+                                @RequestParam(name = "page", defaultValue = "0") int page,
+                                @RequestParam(name = "keyword", defaultValue = "") String keyword,
+                                @RequestParam(name = "categoryId", required = false) Long categoryId,
+                                RedirectAttributes redirectAttributes) {
 
-        @GetMapping("/categories")
-        public String categories (Model model,
-                @RequestParam(required = false) String filtre){
-            Lorem lorem = LoremIpsum.getInstance();
-            model.addAttribute("loremIpsum", lorem.getParagraphs(2, 4));
-            log.info("Requête GET reçue sur /categories (filtre={})", filtre);
+        log.info("Requête POST reçue sur /delete (id={}) (page={})", id, page);
 
-            return "categories";
-        }
-
-        /**
-         * Displays a paginated list of contacts.
-         *
-         * @param model the model used to pass data to the view
-         * @param page the page number to display (defaults to 0)
-         * @param size the number of contacts per page (defaults to 10)
-         * @return the name of the contacts view
-         */
-        @GetMapping("/contacts")
-        public String contacts (Model model,
-        @RequestParam(name = "page", defaultValue = "0") int page,
-        @RequestParam(name = "size", defaultValue = "10") int size){
-            log.info("Requête GET reçue sur /contacts (page={}) (size={})", page, size);
-            if (page < 0) {
-                page = 0;
-            }
-            Page<Contact> contactsPage = contactService.getContactsByPage(page, size);
-            model.addAttribute("contactsPage", contactsPage);
-
-            return "contacts";
-        }
-
-        /**
-         * Deletes a contact and redirects to the contacts page.
-         *
-         * @param id the ID of the contact to delete
-         * @param page the page number to return to (defaults to 0)
-         * @param keyword the search keyword to preserve in the redirect (defaults to an empty string)
-         * @param categoryId the optional category ID
-         * @param redirectAttributes attributes to include in the redirect URL
-         * @return a redirect to the contacts page
-         */
-        @PostMapping("/delete")
-        public String deleteContact (@RequestParam("id") Long id,
-        @RequestParam(name = "page", defaultValue = "0") int page,
-        @RequestParam(name = "keyword", defaultValue = "") String keyword,
-        @RequestParam(name = "categoryId", required = false) Long categoryId,
-        RedirectAttributes redirectAttributes){
-
-            log.info("Requête POST reçue sur /delete (id={}) (page={})", id, page);
-
-            contactService.deleteContactById(id);
+        contactService.deleteContactById(id);
 
 
-            redirectAttributes.addAttribute("page", page);
-            redirectAttributes.addAttribute("keyword", keyword);
+        redirectAttributes.addAttribute("page", page);
+        redirectAttributes.addAttribute("keyword", keyword);
 
              /*
             if(categoryId!=null){ redirectAttributes.addAttribute("categoryId", categoryId);}
             */
 
-            return "redirect:/contacts";
-        }
+        return "redirect:/contacts";
     }
+}
