@@ -48,7 +48,7 @@ public class CreateData{
         c03.setAddress("133 rue des Tests, 76600 Le Havre, France");
         c03.setMail("sabrina.loulou@gandhi.com");
         c03.setTelephone("06 89 54 12 78");
-        c02.setCategory(privateCategory);
+        c03.setCategory(privateCategory);
         contactRepository.save(c03);
 
         Contact c04 = new Contact("Stella", "Dornut");
@@ -68,7 +68,7 @@ public class CreateData{
         c06.setAddress("88 allée de la libération, 93300 Vincennes, France");
         c06.setMail("eve.adam@numericable.fr");
         c06.setTelephone("01 04 01 28 08");
-        c06..setCategory(professionalCategory);
+        c06.setCategory(professionalCategory);
         contactRepository.save(c06);
 
         Contact c1 = new Contact("Bertrand", "Claire");
@@ -94,7 +94,7 @@ public class CreateData{
         c4.setAddress("152 Chemin du Commerce, 44516 Nantes, France");
         c4.setMail("marine.lambert@yahoo.com");
         c4.setTelephone("04 38 28 20 65");
-        c5.setCategory(privateCategory);
+        c4.setCategory(privateCategory);
         contactRepository.save(c4);
 
         Contact c5 = new Contact("Lambert", "Hugo");
