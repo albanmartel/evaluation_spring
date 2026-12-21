@@ -1,10 +1,12 @@
 package fr.fms.contacts.service;
 
-import jdk.jfr.Category;
 import org.springframework.stereotype.Component;
+import fr.fms.contacts.entities.*;
 
 import fr.fms.contacts.dao.ContactRepository;
+import fr.fms.contacts.dao.CategoryRepository;
 import fr.fms.contacts.entities.Contact;
+import fr.fms.contacts.entities.Category;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
