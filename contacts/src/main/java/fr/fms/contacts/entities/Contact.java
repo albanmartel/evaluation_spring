@@ -26,6 +26,20 @@ public class Contact {
     private Long id;
 
     /**
+     * category foreign key column in the Article table
+     *
+     * @ManyToOne:
+     * indicates that multiple Article entities (Many)
+     * can reference a single Category entity (One).
+     * This is the relationship defined on the
+     * side of the table containing the foreign key.
+     *
+     */
+    @ManyToOne
+    @JoinColumn(name = "idCategory", nullable = true)
+    private Category category;
+
+    /**
      * The surname
      */
     @NotBlank(message = "Le nom est obligatoire")
