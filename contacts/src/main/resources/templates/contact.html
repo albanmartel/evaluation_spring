@@ -19,6 +19,16 @@
       <p>Adresse : <span th:text="${contact.address}"></span></p>
       <p>Notes : <span th:text="${contact.notes}"></span></p>
     </div>
+    <form th:action="@{/delete}" method="post">
+      <input type="hidden" name="id" th:value="${contact.id}">
+      <input type="hidden" name="keyword" th:value="${keyword}">
+      <button type="submit" class="btn btn-danger"> Supprimer</button>
+    </form>
+    <form th:action="@{/delete}" method="post">
+      <input type="hidden" name="id" th:value="${contact.id}">
+      <input type="hidden" name="keyword" th:value="${keyword}">
+      <button type="submit" class="btn btn-danger"> Supprimer</button>
+    </form>
 
     <div th:unless="${contact != null}">
       <span th:if="${id != null}">
