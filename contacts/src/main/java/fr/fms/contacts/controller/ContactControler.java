@@ -6,6 +6,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import fr.fms.contacts.entities.Contact;
 import fr.fms.contacts.service.ContactService;
 import lombok.extern.slf4j.Slf4j;
@@ -73,6 +75,25 @@ public class ContactControler {
             model.addAttribute("contact", new Contact());
         }
         return "addcontact";
+    }
+
+    /**
+     * Displays the contact identify by it's Id
+     *
+     * @param model the model used to pass attributes to the view
+     * @param id the ID of the contact to display and modify
+     * @return the name of the view to render
+     */
+    @GetMapping("/updatecontact/{id}")
+    public String getupdateContact(
+            @PathVariable Long id,
+            Model model){
+        log.info("Requête Get ViewUpdateForm reçue sur /updatecontact?id={}", id);
+        Contact contact = contactService.getContactById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Contact introuvable"));
+        model.addAttribute("contact", contact);
+        model.addAttribute("id", id);
+        return "updatecontact";
     }
 
     /**
@@ -165,7 +186,6 @@ public class ContactControler {
         log.info("Requête POST Delete reçue sur /delete (id={}) (page={})", id, page);
 
         contactService.deleteContactById(id);
-
 
         redirectAttributes.addAttribute("page", page);
         redirectAttributes.addAttribute("keyword", keyword);
