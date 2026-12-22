@@ -22,6 +22,20 @@
         </div>
 
         <div class="row mb-3 align-items-center">
+            <label for="categoryId" class="col-sm-3 col-lg-2 col-form-label">Catégorie</label>
+            <div class="col-sm-9 col-lg-10">
+                <select id="categoryId" name="categoryId" class="form-select">
+                    <option value="">-- Aucune catégorie --</option>
+                    <option th:each="cat : ${categories}"
+                            th:value="${cat.idCategory}"
+                            th:text="${cat.nameCategory}"
+                            th:selected="${contact.category != null && contact.category.idCategory == cat.idCategory}">
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row mb-3 align-items-center">
             <label for="mail" class="col-sm-3 col-lg-2 col-form-label">Courriel</label>
             <div class="col-sm-9 col-lg-10">
                 <input id="mail" type="email" th:field="*{mail}" class="form-control" />
