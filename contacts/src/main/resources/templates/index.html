@@ -9,9 +9,54 @@
     <title>Accueil</title>
   </head>
   <body>
-  <section layout:fragment="main">
-    Contenu de l'accueil
-    <p th:text="${loremIpsum}"></p>
+  <section layout:fragment="main" class="container py-5">
+
+    <div class="row g-4 justify-content-center">
+      <!-- Gestion des contacts -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm text-center">
+          <div class="card-body d-flex flex-column">
+            <h2 class="h5 card-title">Contacts</h2>
+            <p class="card-text text-muted">
+              Consultez, ajoutez, modifiez et supprimez vos contacts.
+            </p>
+            <a th:href="@{/contacts}" class="btn btn-primary mt-auto">
+              Gérer les contacts
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gestion des catégories -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm text-center">
+          <div class="card-body d-flex flex-column">
+            <h2 class="h5 card-title">Catégories</h2>
+            <p class="card-text text-muted">
+              Organisez vos contacts et éléments par catégories.
+            </p>
+            <a th:href="@{/categories}" class="btn btn-outline-primary mt-auto">
+              Gérer les catégories
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gestion des messages -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm text-center">
+          <div class="card-body d-flex flex-column">
+            <h2 class="h5 card-title">Messages</h2>
+            <p class="card-text text-muted">
+              Consultez et administrez vos messages reçus ou envoyés.
+            </p>
+            <a th:href="@{/messages}" class="btn btn-outline-primary mt-auto">
+              Gérer les messages
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
   </body>
 </html>
