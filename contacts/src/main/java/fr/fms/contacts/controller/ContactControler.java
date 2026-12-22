@@ -57,7 +57,6 @@ public class ContactControler {
         return "redirect:/index";
     }
 
-
     /**
      * Displays the contact page and, if an ID is provided, loads the
      * corresponding contact into the model.
@@ -136,8 +135,8 @@ public class ContactControler {
         if (page < 0) {
             page = 0;
         }
-        Page<Contact> categoriesPage = categoryService.getCategoriesByPage(page, size);
-        model.addAttribute("contactsPage", categoriesPage);
+        Page<Category> categoriesPage = categoryService.getCategoriesByPage(page, size);
+        model.addAttribute("categoriesPage", categoriesPage);
 
         return "categories";
     }
