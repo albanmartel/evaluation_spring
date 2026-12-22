@@ -42,6 +42,17 @@ public class ContactControler {
         return "index";
     }
 
+    /**
+     * Redirects the root URL to the contacts list page.
+     *
+     * @return a redirect instruction to {@code /contacts}
+     */
+    @GetMapping("/")
+    public String home(){
+        log.info("Requête GET reçue sur / redirection vers /index");
+        return "redirect:/index";
+    }
+
 
     /**
      * Displays the contact page and, if an ID is provided, loads the
