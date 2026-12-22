@@ -8,8 +8,11 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
+
+import fr.fms.contacts.entities.Category;
 import fr.fms.contacts.entities.Contact;
 import fr.fms.contacts.service.ContactService;
+import fr.fms.contacts.service.CategoryService;
 import lombok.extern.slf4j.Slf4j;
 
 /* Importation de lorem ipsum */
@@ -23,8 +26,11 @@ import java.util.Optional;
 public class ContactControler {
     private final ContactService contactService;
 
-    public ContactControler(ContactService contactService) {
+    private final CategoryService categoryService;
+
+    public ContactControler(ContactService contactService, CategoryService categoryService) {
         this.contactService = contactService;
+        this.categoryService = categoryService;
     }
 
     /**
@@ -93,6 +99,7 @@ public class ContactControler {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Contact introuvable"));
         model.addAttribute("contact", contact);
         model.addAttribute("id", id);
+        model.addAttribute("categories", categoryService.getAllCategories());
         return "updatecontact";
     }
 
