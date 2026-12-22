@@ -60,7 +60,7 @@
                 </tr>
                 </tbody>
             </table>
-            <nav th:if="${contactsPage != null and contactsPage.totalPages > 1}"
+            <nav th:if="${contactsPage != null and contactsPage.totalPages gt 1}"
                  aria-label="Pagination des contacts"
                  class="mt-4">
                 <ul class="pagination list-unstyled d-flex flex-row flex-nowrap justify-content-center align-items-center gap-2">
