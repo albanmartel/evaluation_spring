@@ -67,11 +67,12 @@ public class ContactControler {
             contactService.getContactById(id)
                     .ifPresent(foundContact ->
                             model.addAttribute("contact", foundContact));
+            model.addAttribute("id", id);
+            return "contact";
+        } if (!model.containsAttribute("contact")) {
+            model.addAttribute("contact", new Contact());
         }
-
-        model.addAttribute("id", id);
-
-        return "contact";
+        return "addcontact";
     }
 
     /**
