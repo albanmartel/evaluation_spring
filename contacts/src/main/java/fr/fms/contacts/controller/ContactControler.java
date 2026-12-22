@@ -33,12 +33,8 @@ public class ContactControler {
      * @return the name of the view to render
      */
     @GetMapping("/index")
-    public String index(Model model,
-                        @RequestParam(required = false) String filtre) {
-        Lorem lorem = LoremIpsum.getInstance();
-        model.addAttribute("loremIpsum", lorem.getParagraphs(2, 4));
-        log.info("Requête GET reçue sur /index (filtre={})", filtre);
-
+    public String index() {
+        log.info("Requête GET reçue sur /index");
         return "index";
     }
 
