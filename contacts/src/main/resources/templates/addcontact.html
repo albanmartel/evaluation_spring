@@ -1,0 +1,19 @@
+<!doctype html>
+<html
+        lang="fr"
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{layout}"
+>
+<head>
+    <title>Créer un nouveau contact</title>
+</head>
+<body>
+<section layout:fragment="main" class="container py-4">
+    <h1 class="h3 mb-4">Créer un contact</h1>
+
+    <!-- Replaces this container with the reusable contact form fragment configured for creation (POST /contacts, 'Créer' button, no cancel link). -->
+    <div th:replace="~{fragments/contact-form :: form(@{/contacts}, 'Créer', @{/contacts}, false)}"></div>
+</section>
+</body>
+</html>
