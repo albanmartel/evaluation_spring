@@ -164,11 +164,30 @@ public class ContactService {
      * @return the updated contact
      */
     @Transactional
-    public Contact updateContact(Contact contact) {
-        if (!contactRepository.existsById(contact.getId())) {
-            log.error("Attempted to update non-existent contact with ID: {}", contact.getId());
-            throw new IllegalArgumentException("Contact does not exist");
+    public Contact updateContact(Long id, Contact formData) {
+        if (id == null) {
+            throw new IllegalArgumentException("Contact ID must not be null");
         }
-        return contactRepository.save(contact);
+
+        Contact existing = contactRepository.findById(id)
+                .orElseThrow(() -> {
+                    log.error("Attempted to update non-existent contact with ID: {}", id);
+                    return new IllegalArgumentException("Contact does not exist");
+                });
+
+        existing.setFirstName(formData.getFirstName());
+        existing.setSecondName(formData.getSecondName());
+        existing.setMail(formData.getMail());
+        existing.setTelephone(formData.getTelephone());
+        existing.setAddress(formData.getAddress());
+        existing.setNotes(formData.getNotes());
+
+        // Do not alter existing.getCategory() if the form does not change it
+        // If you add a category selector:
+        if (formData.getCategory() != null) {
+            existing.setCategory(formData.getCategory());
+        }
+
+        return existing; // automatic flush at the end of @Transactional (or save if necessary)
     }
 }
