@@ -16,6 +16,7 @@
       <p>Prénom : <span th:text="${contact.firstName}"></span></p>
       <p>Nom : <span th:text="${contact.secondName}"></span></p>
       <p>ID : <span th:text="${id}"></span></p>
+      <p>Catégorie : <span th:text="${contact.category != null ? contact.category.nameCategory : 'Aucune'}"></span></p>
       <p>Courriel : <span th:text="${contact.mail}"></span></p>
       <p>Téléphone : <span th:text="${contact.telephone}"></span></p>
       <p>Adresse : <span th:text="${contact.address}"></span></p>
