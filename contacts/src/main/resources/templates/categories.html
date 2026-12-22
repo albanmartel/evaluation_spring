@@ -10,8 +10,67 @@
   </head>
   <body>
   <section layout:fragment="main">
-    Contenu des catégories
-    <p th:text="${loremIpsum}"></p>
+    <div class="container mt-4">
+      <div th:if="${categoriesPage == null or categoriesPage.empty}" class="text-secondary">
+        Aucune catégorie trouvée pour le moment.
+      </div>
+
+      <div th:unless="${categoriesPage == null or categoriesPage.empty}" class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+          <tr>
+            <th class="text-start">ID</th>
+            <th class="text-start">Nom</th>
+            <th class="text-start">Description</th>
+            <th class="text-start">Statut</th>
+            <th class="text-start"></th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:each="category : ${categoriesPage.content}">
+            <td>
+              <a class="d-block text-reset text-decoration-none"
+                 th:href="@{/categories/{id}(id=${category.idCategory})}"
+                 th:text="${category.idCategory}">1</a>
+            </td>
+            <td>
+              <a class="d-block text-reset text-decoration-none"
+                 th:href="@{/categories/{id}(id=${category.idCategory})}"
+                 th:text="${category.nameCategory}">Famille</a>
+            </td>
+            <td>
+              <a class="d-block text-reset text-decoration-none"
+                 th:href="@{/categories/{id}(id=${category.idCategory})}"
+                 th:text="${category.descriptionCategory}">Contacts proches</a>
+            </td>
+            <td>
+                        <span class="badge"
+                              th:classappend="${category.active} ? 'bg-success' : 'bg-secondary'"
+                              th:text="${category.active} ? 'Active' : 'Inactive'">Active</span>
+            </td>
+            <td class="text-end">
+              <a class="btn btn-info"
+                 th:href="@{/categories/{id}(id=${category.idCategory})}">Détails</a>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+
+        <nav th:if="${categoriesPage.totalPages > 1}"
+             aria-label="Pagination des catégories"
+             class="mt-4">
+          <ul class="pagination list-unstyled d-flex flex-row flex-nowrap justify-content-center align-items-center gap-2">
+            <li class="page-item flex-shrink-0"
+                th:each="i : ${#numbers.sequence(0, categoriesPage.totalPages - 1)}"
+                th:classappend="${i == categoriesPage.number} ? 'active'">
+              <a class="page-link text-nowrap"
+                 th:href="@{/categories(page=${i}, size=${categoriesPage.size})}"
+                 th:text="${i + 1}">1</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
   </section>
   </body>
 </html>
