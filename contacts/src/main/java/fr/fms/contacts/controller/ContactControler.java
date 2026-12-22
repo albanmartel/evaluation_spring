@@ -1,11 +1,10 @@
 package fr.fms.contacts.controller;
 
 import org.springframework.data.domain.Page;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import fr.fms.contacts.entities.Contact;
 import fr.fms.contacts.service.ContactService;
@@ -155,5 +154,22 @@ public class ContactControler {
             */
 
         return "redirect:/contacts";
+    }
+
+    /**
+     * Updates an existing contact from submitted form data and redirects to its detail page.
+     *
+     * @param id the identifier of the contact to update
+     * @param formData the updated contact fields bound from the submitted form
+     * @return a redirect URL to the updated contact view
+     */
+    @PostMapping("/contacts/{id}")
+    public String updateContact(
+            @PathVariable Long id,
+            @ModelAttribute Contact formData) {
+
+        log.info("Requête POST reçue sur /contacts (id={})", id);
+        contactService.updateContact(id, formData);
+        return "redirect:/contact?id=" + id;
     }
 }
