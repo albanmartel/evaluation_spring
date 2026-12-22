@@ -130,10 +130,14 @@ public class ContactControler {
      */
     @GetMapping("/categories")
     public String categories(Model model,
-                             @RequestParam(required = false) String filtre) {
-        Lorem lorem = LoremIpsum.getInstance();
-        model.addAttribute("loremIpsum", lorem.getParagraphs(2, 4));
-        log.info("Requête GET ListCategories reçue sur /categories (filtre={})", filtre);
+                             @RequestParam(name = "page", defaultValue = "0") int page,
+                             @RequestParam(name = "size", defaultValue = "10") int size) {
+        log.info("Requête GET ListCategories reçue sur /categories (page={}) (size={})", page, size);
+        if (page < 0) {
+            page = 0;
+        }
+        Page<Contact> categoriesPage = categoryService.getCategoriesByPage(page, size);
+        model.addAttribute("contactsPage", categoriesPage);
 
         return "categories";
     }
