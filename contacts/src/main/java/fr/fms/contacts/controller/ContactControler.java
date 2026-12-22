@@ -34,7 +34,7 @@ public class ContactControler {
      */
     @GetMapping("/index")
     public String index() {
-        log.info("Requête GET reçue sur /index");
+        log.info("Requête GET ViewIndex reçue sur /index");
         return "index";
     }
 
@@ -45,7 +45,7 @@ public class ContactControler {
      */
     @GetMapping("/")
     public String home(){
-        log.info("Requête GET reçue sur / redirection vers /index");
+        log.info("Requête GET ViewRootUrl reçue sur / redirection vers /index");
         return "redirect:/index";
     }
 
@@ -61,15 +61,15 @@ public class ContactControler {
     @GetMapping("/contact")
     public String contact(Model model,
                           @RequestParam(name = "id", required = false) Long id) {
-        log.info("Requête GET reçue sur /contact (id={})", id);
-
         if (id != null) {
             contactService.getContactById(id)
                     .ifPresent(foundContact ->
                             model.addAttribute("contact", foundContact));
+            log.info("Requête GET ViewContact reçue sur /contact (id={})", id);
             model.addAttribute("id", id);
             return "contact";
         } if (!model.containsAttribute("contact")) {
+            log.info("Requête GET ContactForm reçue sur /contact (id={})", id);
             model.addAttribute("contact", new Contact());
         }
         return "addcontact";
@@ -88,7 +88,7 @@ public class ContactControler {
                            @RequestParam(required = false) String filtre) {
         Lorem lorem = LoremIpsum.getInstance();
         model.addAttribute("loremIpsum", lorem.getParagraphs(2, 4));
-        log.info("Requête GET reçue sur /category (filtre={})", filtre);
+        log.info("Requête GET AddCategory reçue sur /category (filtre={})", filtre);
 
         return "category";
     }
@@ -105,7 +105,7 @@ public class ContactControler {
                              @RequestParam(required = false) String filtre) {
         Lorem lorem = LoremIpsum.getInstance();
         model.addAttribute("loremIpsum", lorem.getParagraphs(2, 4));
-        log.info("Requête GET reçue sur /categories (filtre={})", filtre);
+        log.info("Requête GET ListCategories reçue sur /categories (filtre={})", filtre);
 
         return "categories";
     }
@@ -122,7 +122,7 @@ public class ContactControler {
     public String contacts(Model model,
                            @RequestParam(name = "page", defaultValue = "0") int page,
                            @RequestParam(name = "size", defaultValue = "10") int size) {
-        log.info("Requête GET reçue sur /contacts (page={}) (size={})", page, size);
+        log.info("Requête GET ListContact reçue sur /contacts (page={}) (size={})", page, size);
         if (page < 0) {
             page = 0;
         }
@@ -130,6 +130,19 @@ public class ContactControler {
         model.addAttribute("contactsPage", contactsPage);
 
         return "contacts";
+    }
+
+    /**
+     * Create a contact from submitted form data and redirects to its detail page.
+     *
+     * @param formData the updated contact fields bound from the submitted form
+     * @return a redirect URL to the updated contact view
+     */
+    @PostMapping("/contacts")
+    public String createContact(@ModelAttribute Contact formData){
+        log.info("Requête Post Create reçue sur /contacts");
+        Contact addedContact = contactService.createContact(formData);
+        return "redirect:/contact?id=" + addedContact.getId();
     }
 
     /**
@@ -149,7 +162,7 @@ public class ContactControler {
                                 @RequestParam(name = "categoryId", required = false) Long categoryId,
                                 RedirectAttributes redirectAttributes) {
 
-        log.info("Requête POST reçue sur /delete (id={}) (page={})", id, page);
+        log.info("Requête POST Delete reçue sur /delete (id={}) (page={})", id, page);
 
         contactService.deleteContactById(id);
 
@@ -176,7 +189,7 @@ public class ContactControler {
             @PathVariable Long id,
             @ModelAttribute Contact formData) {
 
-        log.info("Requête POST reçue sur /contacts (id={})", id);
+        log.info("Requête POST Update reçue sur /contacts (id={})", id);
         contactService.updateContact(id, formData);
         return "redirect:/contact?id=" + id;
     }
