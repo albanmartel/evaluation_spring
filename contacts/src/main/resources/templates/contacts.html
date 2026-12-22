@@ -44,24 +44,18 @@
                     <td>
                         <a class="d-block text-reset text-decoration-none"
                            th:href="@{/contact(id=${contact.id})}"
-                           th:text="${contact.mail}">marie.dupont@exemple.fr</a>
+                           th:text="${contact.mail}">marie.dupont@exemple.fr
+                        </a>
                     </td>
                     <td>
                         <a class="d-block text-reset text-decoration-none"
                            th:href="@{/contact(id=${contact.id})}"
                            th:text="${contact.telephone}">0732064432</a>
                     </td>
-                <td>
-                        <form th:action="@{/delete}" method="post">
-                            <input type="hidden" name="id" th:value="${contact.id}">
-                            <input type="hidden" name="page" th:value="${contactsPage.number}">
-                            <input type="hidden" name="keyword" th:value="${keyword}">
-                            <!--
-                            <input type="hidden" name="categoryId" th:value="${categoryId}"
-                                   th:if="${categoryId != null}">
-                             -->
-                            <button type="submit" class="btn btn-danger"> Supprimer</button>
-                        </form>
+                    <td>
+                    <a class="btn btn-info"
+                       th:href="@{/contact(id=${contact.id})}" > Détails
+                    </a>
                     </td>
                 </tr>
                 </tbody>
