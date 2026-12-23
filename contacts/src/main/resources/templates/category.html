@@ -10,8 +10,29 @@
   </head>
   <body>
   <section layout:fragment="main">
-    Contenu des catégorie
-    <p th:text="${loremIpsum}"></p>
+    <div th:if="${category != null}">
+      <!-- Mode lecture -->
+      <div id="view-mode">
+        <p>ID : <span th:text="${category.idCategory}"></span></p>
+        <p>Nom : <span th:text="${category.nameCategory}"></span></p>
+        <p>Description : <span th:text="${category.descriptionCategory != null && !#strings.isEmpty(category.descriptionCategory) ? category.descriptionCategory : 'Aucune'}"></span></p>
+        <p>Statut : <span th:text="${category.active ? 'Active' : 'Inactive'}"></span></p>
+
+        <div class="mt-3">
+          <a th:href="@{/categories/{id}/edit(id=${category.idCategory})}" class="btn btn-info">Modifier</a>
+
+          <form th:action="@{/categories/{id}/delete(id=${category.idCategory})}" method="post" class="d-inline">
+            <button type="submit" class="btn btn-danger">Supprimer</button>
+          </form>
+
+          <a th:href="@{/categories}" class="btn btn-secondary">Retour à la liste</a>
+        </div>
+      </div>
+    </div>
+
+    <div th:if="${category == null}" class="alert alert-warning">
+      Catégorie introuvable.
+    </div>
   </section>
   </body>
 </html>
