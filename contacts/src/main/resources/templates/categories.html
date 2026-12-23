@@ -30,17 +30,17 @@
           <tr th:each="category : ${categoriesPage.content}">
             <td>
               <a class="d-block text-reset text-decoration-none"
-                 th:href="@{/categories/{id}(id=${category.idCategory})}"
+                 th:href="@{/category(id=${category.idCategory})}"
                  th:text="${category.idCategory}">1</a>
             </td>
             <td>
               <a class="d-block text-reset text-decoration-none"
-                 th:href="@{/categories/{id}(id=${category.idCategory})}"
+                 th:href="@{/category(id=${category.idCategory})}"
                  th:text="${category.nameCategory}">Famille</a>
             </td>
             <td>
               <a class="d-block text-reset text-decoration-none"
-                 th:href="@{/categories/{id}(id=${category.idCategory})}"
+                 th:href="@{/category(id=${category.idCategory})}"
                  th:text="${category.descriptionCategory}">Contacts proches</a>
             </td>
             <td>
@@ -50,7 +50,7 @@
             </td>
             <td class="text-end">
               <a class="btn btn-info"
-                 th:href="@{/categories/{id}(id=${category.idCategory})}">Détails</a>
+                 th:href="@{/category(id=${category.idCategory})}">Détails</a>
             </td>
           </tr>
           </tbody>
