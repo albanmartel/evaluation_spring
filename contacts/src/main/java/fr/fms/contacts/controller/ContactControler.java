@@ -212,14 +212,25 @@ public class ContactControler {
      *
      * @param id the identifier of the contact to update
      * @param formData the updated contact fields bound from the submitted form
+     * @param categoryId the optional identifier of the selected category
      * @return a redirect URL to the updated contact view
      */
     @PostMapping("/contacts/{id}")
     public String updateContact(
             @PathVariable Long id,
-            @ModelAttribute Contact formData) {
+            @ModelAttribute Contact formData,
+            @RequestParam(required = false) Long categoryId) {
 
-        log.info("Requête POST Update reçue sur /contacts (id={})", id);
+        log.info("Requête POST Update reçue sur /contacts (id={}, categoryId={})", id, categoryId);
+
+        if (categoryId != null) {
+            Category category = categoryService.getById(categoryId)
+                    .orElseThrow(() -> new IllegalArgumentException("Category not found: " + categoryId));
+            formData.setCategory(category);
+        } else {
+            formData.setCategory(null);
+        }
+
         contactService.updateContact(id, formData);
         return "redirect:/contact?id=" + id;
     }
