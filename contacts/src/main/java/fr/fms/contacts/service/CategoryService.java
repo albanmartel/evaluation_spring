@@ -3,6 +3,8 @@ package fr.fms.contacts.service;
 import fr.fms.contacts.dao.CategoryRepository;
 import fr.fms.contacts.entities.Category;
 import java.util.List;
+import java.util.Optional;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -37,5 +39,15 @@ public class CategoryService {
         return categoryRepository.findAll(
                 PageRequest.of(page, size, Sort.by("nameCategory").ascending())
         );
+    }
+
+    /**
+     * Retrieves a category by its identifier.
+     *
+     * @param id the identifier of the category to retrieve
+     * @return an {@link Optional} containing the matching category, or empty if none is found
+     */
+    public Optional<Category> getById(Long id){
+        return categoryRepository.findById(id);
     }
 }
