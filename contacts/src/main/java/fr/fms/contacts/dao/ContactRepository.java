@@ -13,44 +13,115 @@ import java.util.List;
 
 public interface ContactRepository extends JpaRepository<Contact, Long> {
 
-    // Finds contacts whose first name contains the given the given text, ignoring case.
+    /**
+     * Finds contacts whose first name contains the given text, ignoring case.
+     *
+     * @param firstName text to search for in the first name
+     * @param pageable  pagination and sorting information
+     * @return a page of matching contacts
+     */
     Page<Contact> findByFirstNameIgnoreCaseContaining(String firstName, Pageable pageable);
 
-    // Finds contacts whose second name contains the given the given text, ignoring case.
+    /**
+     * Finds contacts whose second name contains the given text, ignoring case.
+     *
+     * @param secondName text to search for in the second name
+     * @param pageable   pagination and sorting information
+     * @return a page of matching contacts
+     */
     Page<Contact> findBySecondNameIgnoreCaseContaining(String secondName, Pageable pageable);
-    
-    // find a contact by its first and second name
+
+    /**
+     * Finds a contact by its first and second name.
+     *
+     * @param firstName  contact first name
+     * @param secondName contact second name
+     * @return an {@link Optional} containing the matching contact, or empty if not found
+     */
     Optional<Contact> findByFirstNameAndSecondName(String firstName, String secondName);
 
-    // find a contact by his ID
+    /**
+     * Finds a contact by its ID.
+     *
+     * @param id contact identifier
+     * @return an {@link Optional} containing the matching contact, or empty if not found
+     */
     Optional<Contact> findById(Long id);
 
-    // find all contacts containing a part of their mail address
+    /**
+     * Finds all contacts containing a part of their mail address, ignoring case.
+     *
+     * @param mail part of the email address to search for
+     * @param page pagination and sorting information
+     * @return a page of matching contacts
+     */
     Page<Contact> findByMailIgnoreCaseContaining(String mail, Pageable page);
 
-    // find all contacts containing a part of their address
+    /**
+     * Finds all contacts containing a part of their address, ignoring case.
+     *
+     * @param address part of the address to search for
+     * @param page pagination and sorting information
+     * @return a page of matching contacts
+     */
     Page<Contact> findByAddressIgnoreCaseContaining(String address, Pageable page);
 
-    // find all contacts order by first name and second name
+    /**
+     * Finds all contacts ordered by first name and second name ascending.
+     *
+     * @param page pagination and sorting information
+     * @return a page of sorted contacts
+     */
     Page<Contact> findAllByOrderByFirstNameAscSecondNameAsc(Pageable page);
 
-    //find all contacts containing a part of their telephone number
+    /**
+     * Finds all contacts containing a part of their telephone number.
+     *
+     * @param telephone part of the telephone number to search for
+     * @param page      pagination and sorting information
+     * @return a page of matching contacts
+     */
     Page<Contact> findByTelephoneContaining(String telephone, Pageable page);
 
-    //find all contacts members of a category
+    /**
+     * Finds all contacts that are members of a category.
+     *
+     * @param categoryId identifier of the category
+     * @param pageable   pagination and sorting information
+     * @return a page of contacts belonging to the category
+     */
     @Query("SELECT c FROM Contact c WHERE c.category.idCategory = :categoryId")
     Page<Contact> findByCategoryId(@Param("categoryId") Long categoryId, Pageable pageable);
 
-    //delete a contact by its first and second name
+    /**
+     * Deletes a contact by its first and second name.
+     *
+     * @param firstName  contact first name
+     * @param secondName contact second name
+     */
     void deleteByFirstNameAndSecondName(String firstName, String secondName);
 
-    //delete a contact by its ID
+    /**
+     * Deletes a contact by its ID.
+     *
+     * @param id contact identifier
+     */
     void deleteById(Long id);
 
-    // check if a contact exists by its first and second name
+    /**
+     * Checks whether a contact exists with the given first and second name.
+     *
+     * @param firstName  contact first name
+     * @param secondName contact second name
+     * @return {@code true} if a matching contact exists, {@code false} otherwise
+     */
     boolean existsByFirstNameAndSecondName(String firstName, String secondName);
 
-    // check if a contact exists by its ID
+    /**
+     * Checks whether a contact exists with the given ID.
+     *
+     * @param id contact identifier
+     * @return {@code true} if a matching contact exists, {@code false} otherwise
+     */
     boolean existsById(Long id);
-
 }
