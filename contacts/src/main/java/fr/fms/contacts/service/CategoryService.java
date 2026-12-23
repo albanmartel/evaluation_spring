@@ -5,6 +5,7 @@ import fr.fms.contacts.entities.Category;
 import java.util.List;
 import java.util.Optional;
 
+import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -49,5 +50,28 @@ public class CategoryService {
      */
     public Optional<Category> getById(Long id){
         return categoryRepository.findById(id);
+    }
+
+    /**
+     * Creates a new category in the database.
+     *
+     * @param category the category to create
+     * @return the persisted category
+     */
+    @Transactional
+    public Category createCategory(Category category) {
+        if (category == null || category.getNameCategory() == null || category.getNameCategory().isBlank()) {
+            throw new IllegalArgumentException("Category name must not be blank");
+        }
+
+        String normalizedName = category.getNameCategory().trim();
+        category.setNameCategory(normalizedName);
+
+        if (categoryRepository.existsByNameCategoryIgnoreCase(normalizedName)) {
+            log.warn("Attempted to create a category that already exists with name: {}", normalizedName);
+            throw new IllegalArgumentException("Category already exists: " + normalizedName);
+        }
+
+        return categoryRepository.save(category);
     }
 }
