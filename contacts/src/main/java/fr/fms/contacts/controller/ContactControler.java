@@ -1,5 +1,6 @@
 package fr.fms.contacts.controller;
 
+import jdk.jfr.Category;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -139,6 +140,19 @@ public class ContactControler {
         model.addAttribute("categoriesPage", categoriesPage);
 
         return "categories";
+    }
+
+    /**
+     * Create a category from submitted form data and redirects to its detail page.
+     *
+     * @param formData the updated category fields bound from the submitted form
+     * @return a redirect URL to the updated category view
+     */
+    @PostMapping("/categories")
+    public String createContact(@ModelAttribute Category formData){
+        log.info("Requête Post Create reçue sur /categories");
+        Category addedCategory = categoryService.createCategory(formData);
+        return "redirect:/category?id=" + addedCategory.getId();
     }
 
     /**
