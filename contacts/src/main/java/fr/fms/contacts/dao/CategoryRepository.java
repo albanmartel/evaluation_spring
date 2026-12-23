@@ -10,29 +10,66 @@ import java.util.List;
 import java.util.Optional;
 
 public interface CategoryRepository extends JpaRepository<Category, Long> {
-    // Searches for a category whose name exactly matches the provided value.
-    Category findByNameCategory(String Name);
+    /**
+     * Searches for a category whose name exactly matches the provided value.
+     *
+     * @param name the exact category name to match
+     * @return the matching category, or {@code null} if none is found
+     */
+    Category findByNameCategory(String name);
 
-    // Searches for a category whose name contains the specified value.
-    Category findByNameCategoryContains(String Name);
+    /**
+     * Searches for a category whose name contains the specified value.
+     *
+     * @param name the substring to search for within category names
+     * @return a matching category, or {@code null} if none is found
+     */
+    Category findByNameCategoryContains(String name);
 
-    // Searches for a category by its ID.
-    // “Optional” accounts for the case where no category matches.
+    /**
+     * Searches for a category by its identifier.
+     *
+     * @param id the category identifier
+     * @return an {@link Optional} containing the matching category, or empty if none is found
+     */
     Optional<Category> findByIdCategory(long id);
 
-    // Find all By Name alphabetical order
+    /**
+     * Retrieves all categories ordered by name in ascending alphabetical order.
+     *
+     * @return the list of categories sorted alphabetically from A to Z
+     */
     List<Category> findAllByOrderByNameCategoryAsc();
 
-    // Find all By Name reverse alphabetical order
+    /**
+     * Retrieves all categories ordered by name in descending alphabetical order.
+     *
+     * @return the list of categories sorted in reverse alphabetical order
+     */
     List<Category> findAllByOrderByNameCategoryDesc();
 
-    // return if a corresponding name category exists, case is ignore
+    /**
+     * Checks whether a category with the given name exists, ignoring case.
+     *
+     * @param name the category name to check
+     * @return {@code true} if a matching category exists, {@code false} otherwise
+     */
     boolean existsByNameCategoryIgnoreCase(String name);
 
-    // return if a corresponding id category exists
+    /**
+     * Checks whether a category with the given identifier exists.
+     *
+     * @param id the category identifier to check
+     * @return {@code true} if a matching category exists, {@code false} otherwise
+     */
     boolean existsByIdCategory(Long id);
 
-    // return the category corresponding to a name, case is ignore in the name
+    /**
+     * Retrieves a category matching the given name, ignoring case.
+     *
+     * @param name the category name to search for
+     * @return an {@link Optional} containing the matching category, or empty if none is found
+     */
     Optional<Category> findByNameCategoryIgnoreCase(String name);
 
     /**
