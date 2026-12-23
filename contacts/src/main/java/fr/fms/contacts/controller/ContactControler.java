@@ -1,6 +1,5 @@
 package fr.fms.contacts.controller;
 
-import jdk.jfr.Category;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -104,21 +103,27 @@ public class ContactControler {
     }
 
     /**
-     * Displays the category identified by the supplied ID.
-     * The page provides options to edit or delete that category.
+     * Displays the category identified by the supplied ID, or the creation form when no ID is provided.
      *
      * @param model the model used to pass attributes to the view
-     * @param id the ID of the category to display and manage
+     * @param id the optional ID of the category to display and manage
      * @return the name of the view to render
      */
     @GetMapping("/category")
     public String category(Model model,
-                           @RequestParam(required = false) String filtre) {
-        Lorem lorem = LoremIpsum.getInstance();
-        model.addAttribute("loremIpsum", lorem.getParagraphs(2, 4));
-        log.info("Requête GET AddCategory reçue sur /category (filtre={})", filtre);
-
-        return "category";
+                           @RequestParam(name = "id", required = false) Long id) {
+        if (id != null) {
+            categoryService.getById(id)
+                    .ifPresent(foundCategory -> model.addAttribute("category", foundCategory));
+            log.info("Requête GET ViewCategory reçue sur /category (id={})", id);
+            model.addAttribute("id", id);
+            return "category";
+        }
+        if (!model.containsAttribute("category")) {
+            log.info("Requête GET CategoryForm reçue sur /category");
+            model.addAttribute("category", new Category());
+        }
+        return "addcategory";
     }
 
     /**
