@@ -9,8 +9,10 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
-
+import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.event.EventListener;
+import org.springframework.core.env.Environment;
 
 /**
  * Main entry point for Spring
@@ -20,6 +22,26 @@ import org.springframework.context.annotation.Bean;
 @NoArgsConstructor
 @SpringBootApplication
 public class ContactsApplication {
+
+    @EventListener
+    public void logProperties(ApplicationReadyEvent event) {
+        Environment env = event.getApplicationContext().getEnvironment();
+
+        String address = env.getProperty("server.address", "localhost");
+        String port = env.getProperty("local.server.port",
+                env.getProperty("server.port", "8085"));
+        String contextPath = env.getProperty("server.servlet.context-path", "");
+        boolean sslEnabled = Boolean.parseBoolean(
+                env.getProperty("server.ssl.enabled", "false"));
+
+        String scheme = sslEnabled ? "https" : "http";
+        String normalizedPath = contextPath.isBlank() || contextPath.equals("/")
+                ? ""
+                : (contextPath.startsWith("/") ? contextPath : "/" + contextPath);
+        String url = scheme + "://" + address + ":" + port + normalizedPath;
+
+        log.info("Le serveur est déployé à l'URL : {}", url);
+    }
 
     /**
      * Loads optional environment variables from {@code .env} and starts Spring Boot.
