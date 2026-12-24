@@ -157,7 +157,7 @@ public class ContactControler {
     public String createContact(@ModelAttribute Category formData){
         log.info("Requête Post Create reçue sur /categories");
         Category addedCategory = categoryService.createCategory(formData);
-        return "redirect:/category?id=" + addedCategory.getId();
+        return "redirect:/category?id=" + addedCategory.getIdCategory();
     }
 
     /**
